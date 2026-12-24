@@ -183,12 +183,12 @@ print(c)</code></pre>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">age_ma</span>, <span class="va">marine_co2</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"Age (millions of years ago)"</span>,</span>
 <span>     ylab <span class="op">=</span> <span class="st">"Atmospheric CO2 (ppm)"</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Quiz Question:</strong> How does the variation in reconstructed CO<sub>2</sub> compare with the variation in global mean temperature discussed in class?
+<p><strong>Quiz Question 1:</strong> How does the variation in reconstructed CO<sub>2</sub> compare with the variation in global mean temperature discussed in class?
 <!-- Atmospheric CO2 concentration is declining with time, consistent with a global decline in GMST over the last 65 million years. --></p>
 <p>Let us now get the total range of CO2 concentrations:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="va">marine</span><span class="op">$</span><span class="va">xco2</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Quiz Question:</strong> What is the range of CO2 concentration during the last 66 million years?
+<p><strong>Quiz Question 2:</strong> What is the range of CO2 concentration during the last 66 million years?
 <!-- 171 to 2625 ppmv --></p>
 <p>Use <strong>420 ppm</strong> as the recent CO<sub>2</sub> benchmark for this exercise and 1,1135 ppm as the approximate 2100 concentration under SSP5-8.5. <code>abline(h = ...)</code> adds a horizontal line to the current plot.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
@@ -210,12 +210,12 @@ print(c)</code></pre>
 <span>     ylab <span class="op">=</span> <span class="st">"Atmospheric CO2 (ppm)"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">420</span>, col <span class="op">=</span> <span class="st">"blue"</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">1135</span>, col <span class="op">=</span> <span class="st">"red"</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Quiz Question:</strong> Approximately how far back in time must we go to find atmospheric CO2 concentrations comparable to those of today?
+<p><strong>Quiz Question 3:</strong> Approximately how far back in time must we go to find atmospheric CO2 concentrations comparable to those of today?
 <!-- 3 million years --></p>
-<p><strong>Quiz Question:</strong> Approximately how far back in time must we go to find atmospheric CO2 concentrations comparable to those of SSP5-8.5 projected for 2100?
+<p><strong>Quiz Question 4:</strong> Approximately how far back in time must we go to find atmospheric CO2 concentrations comparable to those of SSP5-8.5 projected for 2100?
 <!-- 16 million years --></p>
 <p>Read the abstract of Rae et al. and quote the statement about how far back the authors find CO<sub>2</sub> concentrations comparable to those at the time of their study.</p>
-<p><strong>Quiz Question:</strong> Is your figure consistent with the value quoted in the abstract?
+<p><strong>Quiz Question 5:</strong> Is your figure consistent with the value quoted in the abstract?
 <!-- Yes --></p>
 </div>
 </div>
@@ -228,7 +228,7 @@ print(c)</code></pre>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">vostok_file</span> <span class="op">&lt;-</span> <span class="st">"/global/teaching-project/sg51121000/shared_files/data/vostok.1999.temp.dat"</span></span>
 <span><span class="va">vostok</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="va">vostok_file</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Quiz Question:</strong> What is the value of Deuterium at Age 0?
+<p><strong>Quiz Question 6:</strong> What is the value of Deuterium at Age 0?
 <!-- -438 --></p>
 <p>Adapt your scatterplot from Exercise (1). Put <code>vostok$Depth</code> on the x-axis and <code>vostok$Age / 1000</code> on the y-axis. Remove the previous axis limits, label both axes with units, and add <code>type = "l"</code> (lowercase L) to connect the data in row order.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
@@ -239,7 +239,7 @@ print(c)</code></pre>
 <span>     xlab <span class="op">=</span> <span class="st">"Depth (m)"</span>,</span>
 <span>     ylab <span class="op">=</span> <span class="st">"Age (thousands of years ago)"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/grid.html">grid</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Quiz Question:</strong> Estimate the depth of ice that is about 400,000 years old.
+<p><strong>Quiz Question 7:</strong> Estimate the depth of ice that is about 400,000 years old.
 <!-- 4000 m --></p>
 <div id="compare-deuterium-and-temperature" class="section level3" number="1.5.1">
 <h3>
@@ -254,41 +254,69 @@ print(c)</code></pre>
 <span>     xlab <span class="op">=</span> <span class="st">"Temperature Anomlies (C)"</span>,</span>
 <span>     ylab <span class="op">=</span> <span class="st">"Delta D (per thousand)"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/grid.html">grid</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<!-- Continue here -->
-<p><strong>Quiz Question:</strong> Is the correlation positive or negative?
+<p><strong>Quiz Question 8:</strong> Is the correlation positive or negative?
 <!-- positive  --></p>
 <p>The isotope measurement is expressed relative to Standard Mean Ocean Water (SMOW).</p>
 <p><span class="math display">\[
 \delta D_{ice} = \left(\frac{(D/H)_{sample}}{(D/H)_{SMOW}} - 1\right) \times 1000
 \]</span></p>
 <p>Here, <span class="math inline">\(D\)</span> is deuterium and <span class="math inline">\(H\)</span> is protium.</p>
-<p><strong>Quiz Question:</strong> What is deuterium?</p>
-<p><strong>Quiz Question:</strong> What does a negative <span class="math inline">\(\delta D_{ice}\)</span> value mean?</p>
-<p><strong>Quiz Question:</strong> What mechanism is behind the correlation between <span class="math inline">\(\delta D_{ice}\)</span> and temperature anomalies?</p>
+<p><strong>Quiz Question 9:</strong> What is deuterium?
+<!-- Deuterium is a hydrogen isotope with one neutron --></p>
+<p><strong>Quiz Question 10:</strong> What does a negative <span class="math inline">\(\delta D_{ice}\)</span> value mean?
+<!-- The (D/H) ratio of sample is smaller compared to (D/H) ratio of SMOW 
+The sample is depleted of isotopes, it is lighter and has less mass --></p>
+<p><strong>Quiz Question 11:</strong> What mechanism is behind the correlation between <span class="math inline">\(\delta D_{ice}\)</span> and temperature anomalies?
+<!-- Colder climate: Greater isotopic depletion during atmospheric transport, resulting in more negative Delta D values in Antarctic snow. -->
+<!-- Warmer climate: Less isotopic depletion, resulting in less negative Delta D values in Antarctic snow. --></p>
 </div>
 <div id="compare-temperature-and-co2-over-time" class="section level3" number="1.5.2">
 <h3>
 <span class="header-section-number">1.5.2</span> Compare temperature and CO<sub>2</sub> over time<a class="anchor" aria-label="anchor" href="#compare-temperature-and-co2-over-time"><i class="fas fa-link"></i></a>
 </h3>
-<p>The code below uses two panels with a common time axis and separate vertical scales. Copy it into one chunk. The CO<sub>2</sub> file <code>data/co2nat.txt</code> is a course file. Place it in a folder named <code>data</code> beside your R Markdown file or edit <code>co2_file</code> to point to your copy.</p>
+<p>Let us now plot temperature and CO2 in one figure using different vertical scales.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">co2_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"/global/teaching-project/sg51121000/shared_files/data/co2nat.txt"</span><span class="op">)</span></span>
-<span><span class="va">ice_co2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="va">co2_file</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">myFile</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"/global/teaching-project/sg51121000/shared_files/data/vostok.1999.temp.dat"</span><span class="op">)</span></span>
+<span><span class="va">temp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="va">myFile</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">temp_age_ka</span> <span class="op">&lt;-</span> <span class="va">vostok</span><span class="op">$</span><span class="va">Age</span> <span class="op">/</span> <span class="fl">1000</span></span>
-<span><span class="va">co2_age_ka</span> <span class="op">&lt;-</span> <span class="va">ice_co2</span><span class="op">$</span><span class="va">Age</span> <span class="op">/</span> <span class="fl">1000</span></span>
-<span><span class="va">age_limits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">400</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">myFile</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"/global/teaching-project/sg51121000/shared_files/data/co2nat.txt"</span><span class="op">)</span> </span>
+<span><span class="va">co2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="va">myFile</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">temp_age_ka</span>, <span class="va">vostok</span><span class="op">$</span><span class="va">Temperature</span>, type <span class="op">=</span> <span class="st">"l"</span>,</span>
-<span>     xlim <span class="op">=</span> <span class="va">age_limits</span>,</span>
-<span>     xlab <span class="op">=</span> <span class="st">"Age (thousands of years ago)"</span>,</span>
-<span>     ylab <span class="op">=</span> <span class="st">"Temperature anomaly (degrees C)"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">co2_age_ka</span>, <span class="va">ice_co2</span><span class="op">$</span><span class="va">CO2</span>, type <span class="op">=</span> <span class="st">"l"</span>, col <span class="op">=</span> <span class="st">"red"</span>,</span>
-<span>     xlim <span class="op">=</span> <span class="va">age_limits</span>,</span>
-<span>     xlab <span class="op">=</span> <span class="st">"Age (thousands of years ago)"</span>,</span>
-<span>     ylab <span class="op">=</span> <span class="st">"Atmospheric CO2 (ppm)"</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Quiz Question:</strong> How many interglacials can you identify?</p>
-<p><strong>Quiz Question:</strong> What occurs more quickly: warming or cooling?</p>
+<span><span class="co"># Create a sequence of years from the minimum to maximum year in your data</span></span>
+<span><span class="va">all_years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">temp</span><span class="op">$</span><span class="va">Age</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">temp</span><span class="op">$</span><span class="va">Age</span><span class="op">)</span>, by <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Merge the original data with the complete sequence of years</span></span>
+<span><span class="va">temp_allYears</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Age <span class="op">=</span> <span class="va">all_years</span><span class="op">)</span>, <span class="va">temp</span>, all.x <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">co2_allYears</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Age <span class="op">=</span> <span class="va">all_years</span><span class="op">)</span>, <span class="va">co2</span>, all.x <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="va">temp_allYears</span>, <span class="va">co2_allYears</span>, by <span class="op">=</span> <span class="st">"Age"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">$</span><span class="va">Age</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span><span class="va">y1</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">$</span><span class="va">Temperature</span></span>
+<span><span class="va">y2</span> <span class="op">&lt;-</span> <span class="va">data</span><span class="op">$</span><span class="va">CO2</span></span>
+<span></span>
+<span><span class="va">my.xlim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">400</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Create a layout with two side-by-side plots and distinct vertical axes</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Plot the first variable with the left y-axis</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y1</span>, ylab <span class="op">=</span> <span class="st">"Temperature anomaly (C)"</span>, xlab <span class="op">=</span> <span class="st">"Age (thousands of years)"</span>, col <span class="op">=</span> <span class="cn">NA</span>, xlim <span class="op">=</span> <span class="va">my.xlim</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/lines.html">lines</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">y1</span><span class="op">)</span><span class="op">]</span>, <span class="va">y1</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">y1</span><span class="op">)</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"grey"</span>, xlim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/rev.html">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">300</span>, <span class="fl">350</span><span class="op">)</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Add a second y-axis on the right for the second variable</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>new <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y2</span>, yaxt <span class="op">=</span> <span class="st">"n"</span>, xaxt <span class="op">=</span> <span class="st">"n"</span>, xlab <span class="op">=</span> <span class="cn">NA</span>, ylab <span class="op">=</span> <span class="cn">NA</span>, col <span class="op">=</span> <span class="cn">NA</span>, xlim <span class="op">=</span> <span class="va">my.xlim</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/lines.html">lines</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">y2</span><span class="op">)</span><span class="op">]</span>, <span class="va">y2</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">y2</span><span class="op">)</span><span class="op">]</span>, col <span class="op">=</span> <span class="st">"red"</span>, xlim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/rev.html">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">300</span>, <span class="fl">350</span><span class="op">)</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/axis.html">axis</a></span><span class="op">(</span><span class="fl">4</span>, col <span class="op">=</span> <span class="st">"red"</span>, col.axis <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Add axis labels</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/mtext.html">mtext</a></span><span class="op">(</span><span class="st">"[CO2] (ppmv)"</span>, side <span class="op">=</span> <span class="fl">4</span>, line <span class="op">=</span> <span class="fl">3</span>, col <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quiz Question 12:</strong> Does CO2 always lead temperature?
+<!-- No --></p>
 </div>
 </div>
 <div id="atmospheric-measurements" class="section level2" number="1.6">
@@ -298,29 +326,27 @@ print(c)</code></pre>
 <p>Compare ice-core CO<sub>2</sub> over the last 400,000 years with recent measurements from the Mauna Loa Observatory. The prepared table contains both records.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">combined_file</span> <span class="op">&lt;-</span> <span class="st">"/global/teaching-project/sg51121000/shared_files/data/pastAndPresentCO2.txt"</span></span>
-<span><span class="va">combined</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="va">combined_file</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>Adapt the scatterplot from Exercise (1). Use <code>combined$Age / 1000</code> and <code>combined$CO2</code>, label the axes with units, and put the oldest ages on the left. Add a horizontal line at 420 ppm. Inspect the most recent rows using <code>tail(combined)</code> and zoom in on two distinct ages from the recent observations using <code>xlim</code>.</p>
-<p>Use the two recent rows to estimate the average CO<sub>2</sub> rise in ppm per year. In the template below, replace <code>NA_real_</code> with the corresponding ages and concentrations. Use ages from the original <code>Age</code> column in <strong>years</strong>. An older sample has a larger age, so subtract the younger age from the older age to get positive elapsed time.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">older_age</span> <span class="op">&lt;-</span> <span class="cn">NA_real_</span></span>
-<span><span class="va">younger_age</span> <span class="op">&lt;-</span> <span class="cn">NA_real_</span></span>
-<span><span class="va">older_co2</span> <span class="op">&lt;-</span> <span class="cn">NA_real_</span></span>
-<span><span class="va">younger_co2</span> <span class="op">&lt;-</span> <span class="cn">NA_real_</span></span>
-<span></span>
-<span><span class="va">elapsed_years</span> <span class="op">&lt;-</span> <span class="va">older_age</span> <span class="op">-</span> <span class="va">younger_age</span></span>
-<span><span class="va">co2_change</span> <span class="op">&lt;-</span> <span class="va">younger_co2</span> <span class="op">-</span> <span class="va">older_co2</span></span>
-<span><span class="va">co2_change</span> <span class="op">/</span> <span class="va">elapsed_years</span></span></code></pre></div>
-<ol style="list-style-type: decimal">
-<li>How do the recent CO<sub>2</sub> concentrations compare with the range in the ice-core record?</li>
-<li>Report your chosen ages, concentrations, and estimated rate. What limits a comparison of short-term modern rates with rates estimated from the ice core?</li>
-</ol>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="va">combined_file</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">data</span><span class="op">$</span><span class="va">Age</span><span class="op">/</span><span class="fl">1000</span>, <span class="va">data</span><span class="op">$</span><span class="va">CO2</span>, type <span class="op">=</span> <span class="st">"l"</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Age (thousands of years BC)"</span>,</span>
+<span>     ylab <span class="op">=</span> <span class="st">"CO2 (ppmv)"</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quiz Question 13:</strong> How do the recent CO<sub>2</sub> concentrations compare with the range in the ice-core record?
+<!-- Modern CO2 levels greatly exceed anything duting the past 400k years --></p>
 </div>
-<div id="exercise-4-for-graduate-students-100-points" class="section level2" number="1.7">
+<div id="exercise-for-graduate-students" class="section level2" number="1.7">
 <h2>
-<span class="header-section-number">1.7</span> Exercise (4) for graduate students (100 Points)<a class="anchor" aria-label="anchor" href="#exercise-4-for-graduate-students-100-points"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.7</span> Exercise for graduate students<a class="anchor" aria-label="anchor" href="#exercise-for-graduate-students"><i class="fas fa-link"></i></a>
 </h2>
-<p>Evaluate the strengths and limitations of paleoclimate records for assessing the possible impacts of human-caused greenhouse gas emissions. Draw on at least two records from this tutorial and explain how their time resolution, uncertainties, or climate context affect the conclusions you can draw.</p>
-
+<p>Evaluate the strengths and limitations of paleoclimate records for assessing the possible impacts of human-caused greenhouse gas emissions.</p>
+</div>
+<div id="reflection" class="section level2" number="1.8">
+<h2>
+<span class="header-section-number">1.8</span> Reflection<a class="anchor" aria-label="anchor" href="#reflection"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><p>Summarize the main things you have learned.</p></li>
+<li><p>What concepts are you struggling with?</p></li>
+</ul>
 </div>
 </div>
   <div class="chapter-nav">
@@ -346,7 +372,8 @@ print(c)</code></pre>
 </ul>
 </li>
 <li><a class="nav-link" href="#atmospheric-measurements"><span class="header-section-number">1.6</span> Atmospheric Measurements</a></li>
-<li><a class="nav-link" href="#exercise-4-for-graduate-students-100-points"><span class="header-section-number">1.7</span> Exercise (4) for graduate students (100 Points)</a></li>
+<li><a class="nav-link" href="#exercise-for-graduate-students"><span class="header-section-number">1.7</span> Exercise for graduate students</a></li>
+<li><a class="nav-link" href="#reflection"><span class="header-section-number">1.8</span> Reflection</a></li>
 </ul>
 
       <div class="book-extra">

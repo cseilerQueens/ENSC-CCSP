@@ -9,12 +9,13 @@ vostok-ice-core
 compare-deuterium-and-temperature
 compare-temperature-and-co2-over-time
 atmospheric-measurements
-exercise-4-for-graduate-students-100-points
+exercise-for-graduate-students
+reflection
 energy-balance
 exercise-1-25-points
 exercise-2-50-points
 exercise-3-25-points
-exercise-4-for-graduate-students-100-points-1
+exercise-4-for-graduate-students-100-points
 global-carbon-cycle
 exercise-1-25-points-1
 exercise-2-25-points

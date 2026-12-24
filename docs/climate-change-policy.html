@@ -73,7 +73,7 @@
 <span class="header-section-number">8.1</span> Exercise (1) (20 Points)<a class="anchor" aria-label="anchor" href="#exercise-1-20-points-2"><i class="fas fa-link"></i></a>
 </h2>
 <p>You are part of the Canadian delegation participating at this year’s Conference of the Parties (COP). Your job is to evaluate whether a given scenario stays below the 1.5 degrees Celsius warming target set by the 2015 Paris Agreement. To do this you will run the simple global climate model <a href="https://jgcri.github.io/hector/index.html">Hector</a>, which is the default carbon cycle module for the integrated assessment model GCAM (Global Change Assessment Model). Contrary to a previous exercise, we will use Hector to explore the remaining carbon budget and the impact of Nationally Determined Contributions (NDCs). Run the code below and answer the following questions:</p>
-<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb80"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">hector</span><span class="op">)</span></span>
 <span><span class="va">ini_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html">system.file</a></span><span class="op">(</span><span class="st">"input/hector_ssp119.ini"</span>, package <span class="op">=</span> <span class="st">"hector"</span><span class="op">)</span></span>
 <span></span>
@@ -121,7 +121,7 @@
 <li>Q: How do negative emissions affect the result above? To answer this question you we need to set all negative emissions associated with direct air capture (column <code>daccs_uptake</code>) and land use change uptake (column <code>luc_uptake</code>) to zero in a spreadsheet (<code>ssp119_emiss-constraints_rf.csv</code>).</li>
 <li>A: ___</li>
 </ul>
-<div class="sourceCode" id="cb82"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">hector</span><span class="op">)</span></span>
 <span><span class="va">ini_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"hector_ssp119_ex02.ini"</span><span class="op">)</span></span>
 <span></span>
@@ -163,7 +163,7 @@
 <li><p>Q: In what year will we reach 1.5 degrees?</p></li>
 <li><p>A: ___</p></li>
 </ul>
-<div class="sourceCode" id="cb83"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb82"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">hector</span><span class="op">)</span></span>
 <span><span class="va">ini_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"hector_ssp119_ex03.ini"</span><span class="op">)</span></span>
 <span></span>
@@ -203,7 +203,7 @@
 <li>Q: Next, we will set all <code>ffi_emissions</code> to zero emissions by 2030 and rerun the model. Do we now reach our 2015 Paris Agreement target?</li>
 <li>A: ___</li>
 </ul>
-<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb83"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">hector</span><span class="op">)</span></span>
 <span><span class="va">ini_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"hector_ssp119_ex04.ini"</span><span class="op">)</span></span>
 <span></span>
@@ -243,7 +243,7 @@
 <li>Q: Now you will assess the impact of the most recent Nationally Determined Contributions. Go to the <a href="https://www.iea.org/data-and-statistics/data-tools/climate-pledges-explorer">International Energy Agency website</a> and find the most recent emission reduction pledge. Let’s apply the annual emission reduction rate to the <code>.csv</code> spreadsheet from 2024 to 2300 and re-run the model. Do we now reach our 2015 Paris Agreement target?</li>
 <li>A: ___</li>
 </ul>
-<div class="sourceCode" id="cb85"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">hector</span><span class="op">)</span></span>
 <span><span class="va">ini_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"hector_ssp119_ex05.ini"</span><span class="op">)</span></span>
 <span></span>

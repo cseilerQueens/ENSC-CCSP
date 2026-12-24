@@ -76,57 +76,57 @@
 <li>Make a 2-box model that simulates the exchange of carbon between the atmosphere and the biosphere. For the initial time step, put all the carbon into the atmosphere and run the model until it reaches equilibrium. Build your model based on Figure 1 and Table 1 provided by <a href="https://www.sciencedirect.com/science/article/abs/pii/0160412079900114">Avenhaus, R., S. Fenyi, and H. Frick. 1979. “Box Models for the CO2 Cycle of the Earth.” Environment International 2 (4): 379–85.</a>
 </li>
 </ul>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="global-carbon-cycle.html#cb35-1" tabindex="-1"></a><span class="co"># Reference: </span></span>
-<span id="cb35-2"><a href="global-carbon-cycle.html#cb35-2" tabindex="-1"></a><span class="co"># Avenhaus, R., S. Fenyi, and H. Frick. 1979. “Box Models for the CO2 Cycle of the Earth.” Environment International 2 (4): 379–85.</span></span>
-<span id="cb35-3"><a href="global-carbon-cycle.html#cb35-3" tabindex="-1"></a></span>
-<span id="cb35-4"><a href="global-carbon-cycle.html#cb35-4" tabindex="-1"></a><span class="fu">library</span>(deSolve)</span>
-<span id="cb35-5"><a href="global-carbon-cycle.html#cb35-5" tabindex="-1"></a></span>
-<span id="cb35-6"><a href="global-carbon-cycle.html#cb35-6" tabindex="-1"></a><span class="co"># Define the box model function</span></span>
-<span id="cb35-7"><a href="global-carbon-cycle.html#cb35-7" tabindex="-1"></a>carbon_model <span class="ot">&lt;-</span> <span class="cf">function</span>(time, state, parameters) {</span>
-<span id="cb35-8"><a href="global-carbon-cycle.html#cb35-8" tabindex="-1"></a>  <span class="fu">with</span>(<span class="fu">as.list</span>(<span class="fu">c</span>(state, parameters)), {</span>
-<span id="cb35-9"><a href="global-carbon-cycle.html#cb35-9" tabindex="-1"></a>    </span>
-<span id="cb35-10"><a href="global-carbon-cycle.html#cb35-10" tabindex="-1"></a>    <span class="co"># Parameters</span></span>
-<span id="cb35-11"><a href="global-carbon-cycle.html#cb35-11" tabindex="-1"></a>    k_ab <span class="ot">&lt;-</span> ___  <span class="co"># Transfer rate from atmosphere to biosphere measured in yr-1 (Avenhaus et al., 1979; Table 1)</span></span>
-<span id="cb35-12"><a href="global-carbon-cycle.html#cb35-12" tabindex="-1"></a>    k_ba <span class="ot">&lt;-</span> ___ <span class="co"># Transfer rate from biosphere to atmosphere measured in yr-1 (Avenhaus et al., 1979; Table 1)</span></span>
-<span id="cb35-13"><a href="global-carbon-cycle.html#cb35-13" tabindex="-1"></a>    </span>
-<span id="cb35-14"><a href="global-carbon-cycle.html#cb35-14" tabindex="-1"></a>    <span class="co"># ODEs: Flux = sources minus sinks</span></span>
-<span id="cb35-15"><a href="global-carbon-cycle.html#cb35-15" tabindex="-1"></a>    dA_dt <span class="ot">&lt;-</span> ___</span>
-<span id="cb35-16"><a href="global-carbon-cycle.html#cb35-16" tabindex="-1"></a>    dB_dt <span class="ot">&lt;-</span> ___</span>
-<span id="cb35-17"><a href="global-carbon-cycle.html#cb35-17" tabindex="-1"></a></span>
-<span id="cb35-18"><a href="global-carbon-cycle.html#cb35-18" tabindex="-1"></a>    <span class="co"># Return the derivatives</span></span>
-<span id="cb35-19"><a href="global-carbon-cycle.html#cb35-19" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">list</span>(<span class="fu">c</span>(dA_dt, dB_dt)))</span>
-<span id="cb35-20"><a href="global-carbon-cycle.html#cb35-20" tabindex="-1"></a>  })</span>
-<span id="cb35-21"><a href="global-carbon-cycle.html#cb35-21" tabindex="-1"></a>}</span>
-<span id="cb35-22"><a href="global-carbon-cycle.html#cb35-22" tabindex="-1"></a></span>
-<span id="cb35-23"><a href="global-carbon-cycle.html#cb35-23" tabindex="-1"></a><span class="co"># Initial state (Avenhaus et al., 1979; Table 1)</span></span>
-<span id="cb35-24"><a href="global-carbon-cycle.html#cb35-24" tabindex="-1"></a>Af <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="co"># </span></span>
-<span id="cb35-25"><a href="global-carbon-cycle.html#cb35-25" tabindex="-1"></a>Bf <span class="ot">&lt;-</span> <span class="fl">1.2</span> <span class="sc">*</span> Af</span>
-<span id="cb35-26"><a href="global-carbon-cycle.html#cb35-26" tabindex="-1"></a></span>
-<span id="cb35-27"><a href="global-carbon-cycle.html#cb35-27" tabindex="-1"></a><span class="co"># Let's put all the carbon into the atmosphere</span></span>
-<span id="cb35-28"><a href="global-carbon-cycle.html#cb35-28" tabindex="-1"></a>A <span class="ot">&lt;-</span> Af <span class="sc">+</span> Bf</span>
-<span id="cb35-29"><a href="global-carbon-cycle.html#cb35-29" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb35-30"><a href="global-carbon-cycle.html#cb35-30" tabindex="-1"></a></span>
-<span id="cb35-31"><a href="global-carbon-cycle.html#cb35-31" tabindex="-1"></a>initial_state <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A =</span> A, <span class="at">B =</span> B)</span>
-<span id="cb35-32"><a href="global-carbon-cycle.html#cb35-32" tabindex="-1"></a></span>
-<span id="cb35-33"><a href="global-carbon-cycle.html#cb35-33" tabindex="-1"></a><span class="co"># Time points for simulation</span></span>
-<span id="cb35-34"><a href="global-carbon-cycle.html#cb35-34" tabindex="-1"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">150</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
-<span id="cb35-35"><a href="global-carbon-cycle.html#cb35-35" tabindex="-1"></a></span>
-<span id="cb35-36"><a href="global-carbon-cycle.html#cb35-36" tabindex="-1"></a><span class="co"># Parameters (not used in this simple example)</span></span>
-<span id="cb35-37"><a href="global-carbon-cycle.html#cb35-37" tabindex="-1"></a>parameters <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb35-38"><a href="global-carbon-cycle.html#cb35-38" tabindex="-1"></a></span>
-<span id="cb35-39"><a href="global-carbon-cycle.html#cb35-39" tabindex="-1"></a><span class="co"># Solve the ODEs</span></span>
-<span id="cb35-40"><a href="global-carbon-cycle.html#cb35-40" tabindex="-1"></a>output <span class="ot">&lt;-</span> <span class="fu">ode</span>(<span class="at">y =</span> initial_state, <span class="at">times =</span> times, <span class="at">func =</span> carbon_model, <span class="at">parms =</span> parameters)</span>
-<span id="cb35-41"><a href="global-carbon-cycle.html#cb35-41" tabindex="-1"></a></span>
-<span id="cb35-42"><a href="global-carbon-cycle.html#cb35-42" tabindex="-1"></a>output <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(output)</span>
-<span id="cb35-43"><a href="global-carbon-cycle.html#cb35-43" tabindex="-1"></a></span>
-<span id="cb35-44"><a href="global-carbon-cycle.html#cb35-44" tabindex="-1"></a><span class="co"># Plot the results</span></span>
-<span id="cb35-45"><a href="global-carbon-cycle.html#cb35-45" tabindex="-1"></a><span class="fu">matplot</span>(output<span class="sc">$</span>time, output[, <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>)], <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"green"</span>),</span>
-<span id="cb35-46"><a href="global-carbon-cycle.html#cb35-46" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Time"</span>, <span class="at">ylab =</span> <span class="st">"Carbon Amount"</span>,</span>
-<span id="cb35-47"><a href="global-carbon-cycle.html#cb35-47" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Carbon Exchange between Atmosphere and Biosphere"</span>)</span>
-<span id="cb35-48"><a href="global-carbon-cycle.html#cb35-48" tabindex="-1"></a></span>
-<span id="cb35-49"><a href="global-carbon-cycle.html#cb35-49" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Atmosphere"</span>, <span class="st">"Biosphere"</span>), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"green"</span>), <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="global-carbon-cycle.html#cb34-1" tabindex="-1"></a><span class="co"># Reference: </span></span>
+<span id="cb34-2"><a href="global-carbon-cycle.html#cb34-2" tabindex="-1"></a><span class="co"># Avenhaus, R., S. Fenyi, and H. Frick. 1979. “Box Models for the CO2 Cycle of the Earth.” Environment International 2 (4): 379–85.</span></span>
+<span id="cb34-3"><a href="global-carbon-cycle.html#cb34-3" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="global-carbon-cycle.html#cb34-4" tabindex="-1"></a><span class="fu">library</span>(deSolve)</span>
+<span id="cb34-5"><a href="global-carbon-cycle.html#cb34-5" tabindex="-1"></a></span>
+<span id="cb34-6"><a href="global-carbon-cycle.html#cb34-6" tabindex="-1"></a><span class="co"># Define the box model function</span></span>
+<span id="cb34-7"><a href="global-carbon-cycle.html#cb34-7" tabindex="-1"></a>carbon_model <span class="ot">&lt;-</span> <span class="cf">function</span>(time, state, parameters) {</span>
+<span id="cb34-8"><a href="global-carbon-cycle.html#cb34-8" tabindex="-1"></a>  <span class="fu">with</span>(<span class="fu">as.list</span>(<span class="fu">c</span>(state, parameters)), {</span>
+<span id="cb34-9"><a href="global-carbon-cycle.html#cb34-9" tabindex="-1"></a>    </span>
+<span id="cb34-10"><a href="global-carbon-cycle.html#cb34-10" tabindex="-1"></a>    <span class="co"># Parameters</span></span>
+<span id="cb34-11"><a href="global-carbon-cycle.html#cb34-11" tabindex="-1"></a>    k_ab <span class="ot">&lt;-</span> ___  <span class="co"># Transfer rate from atmosphere to biosphere measured in yr-1 (Avenhaus et al., 1979; Table 1)</span></span>
+<span id="cb34-12"><a href="global-carbon-cycle.html#cb34-12" tabindex="-1"></a>    k_ba <span class="ot">&lt;-</span> ___ <span class="co"># Transfer rate from biosphere to atmosphere measured in yr-1 (Avenhaus et al., 1979; Table 1)</span></span>
+<span id="cb34-13"><a href="global-carbon-cycle.html#cb34-13" tabindex="-1"></a>    </span>
+<span id="cb34-14"><a href="global-carbon-cycle.html#cb34-14" tabindex="-1"></a>    <span class="co"># ODEs: Flux = sources minus sinks</span></span>
+<span id="cb34-15"><a href="global-carbon-cycle.html#cb34-15" tabindex="-1"></a>    dA_dt <span class="ot">&lt;-</span> ___</span>
+<span id="cb34-16"><a href="global-carbon-cycle.html#cb34-16" tabindex="-1"></a>    dB_dt <span class="ot">&lt;-</span> ___</span>
+<span id="cb34-17"><a href="global-carbon-cycle.html#cb34-17" tabindex="-1"></a></span>
+<span id="cb34-18"><a href="global-carbon-cycle.html#cb34-18" tabindex="-1"></a>    <span class="co"># Return the derivatives</span></span>
+<span id="cb34-19"><a href="global-carbon-cycle.html#cb34-19" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">list</span>(<span class="fu">c</span>(dA_dt, dB_dt)))</span>
+<span id="cb34-20"><a href="global-carbon-cycle.html#cb34-20" tabindex="-1"></a>  })</span>
+<span id="cb34-21"><a href="global-carbon-cycle.html#cb34-21" tabindex="-1"></a>}</span>
+<span id="cb34-22"><a href="global-carbon-cycle.html#cb34-22" tabindex="-1"></a></span>
+<span id="cb34-23"><a href="global-carbon-cycle.html#cb34-23" tabindex="-1"></a><span class="co"># Initial state (Avenhaus et al., 1979; Table 1)</span></span>
+<span id="cb34-24"><a href="global-carbon-cycle.html#cb34-24" tabindex="-1"></a>Af <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="co"># </span></span>
+<span id="cb34-25"><a href="global-carbon-cycle.html#cb34-25" tabindex="-1"></a>Bf <span class="ot">&lt;-</span> <span class="fl">1.2</span> <span class="sc">*</span> Af</span>
+<span id="cb34-26"><a href="global-carbon-cycle.html#cb34-26" tabindex="-1"></a></span>
+<span id="cb34-27"><a href="global-carbon-cycle.html#cb34-27" tabindex="-1"></a><span class="co"># Let's put all the carbon into the atmosphere</span></span>
+<span id="cb34-28"><a href="global-carbon-cycle.html#cb34-28" tabindex="-1"></a>A <span class="ot">&lt;-</span> Af <span class="sc">+</span> Bf</span>
+<span id="cb34-29"><a href="global-carbon-cycle.html#cb34-29" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb34-30"><a href="global-carbon-cycle.html#cb34-30" tabindex="-1"></a></span>
+<span id="cb34-31"><a href="global-carbon-cycle.html#cb34-31" tabindex="-1"></a>initial_state <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A =</span> A, <span class="at">B =</span> B)</span>
+<span id="cb34-32"><a href="global-carbon-cycle.html#cb34-32" tabindex="-1"></a></span>
+<span id="cb34-33"><a href="global-carbon-cycle.html#cb34-33" tabindex="-1"></a><span class="co"># Time points for simulation</span></span>
+<span id="cb34-34"><a href="global-carbon-cycle.html#cb34-34" tabindex="-1"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">150</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb34-35"><a href="global-carbon-cycle.html#cb34-35" tabindex="-1"></a></span>
+<span id="cb34-36"><a href="global-carbon-cycle.html#cb34-36" tabindex="-1"></a><span class="co"># Parameters (not used in this simple example)</span></span>
+<span id="cb34-37"><a href="global-carbon-cycle.html#cb34-37" tabindex="-1"></a>parameters <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb34-38"><a href="global-carbon-cycle.html#cb34-38" tabindex="-1"></a></span>
+<span id="cb34-39"><a href="global-carbon-cycle.html#cb34-39" tabindex="-1"></a><span class="co"># Solve the ODEs</span></span>
+<span id="cb34-40"><a href="global-carbon-cycle.html#cb34-40" tabindex="-1"></a>output <span class="ot">&lt;-</span> <span class="fu">ode</span>(<span class="at">y =</span> initial_state, <span class="at">times =</span> times, <span class="at">func =</span> carbon_model, <span class="at">parms =</span> parameters)</span>
+<span id="cb34-41"><a href="global-carbon-cycle.html#cb34-41" tabindex="-1"></a></span>
+<span id="cb34-42"><a href="global-carbon-cycle.html#cb34-42" tabindex="-1"></a>output <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(output)</span>
+<span id="cb34-43"><a href="global-carbon-cycle.html#cb34-43" tabindex="-1"></a></span>
+<span id="cb34-44"><a href="global-carbon-cycle.html#cb34-44" tabindex="-1"></a><span class="co"># Plot the results</span></span>
+<span id="cb34-45"><a href="global-carbon-cycle.html#cb34-45" tabindex="-1"></a><span class="fu">matplot</span>(output<span class="sc">$</span>time, output[, <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>)], <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"green"</span>),</span>
+<span id="cb34-46"><a href="global-carbon-cycle.html#cb34-46" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Time"</span>, <span class="at">ylab =</span> <span class="st">"Carbon Amount"</span>,</span>
+<span id="cb34-47"><a href="global-carbon-cycle.html#cb34-47" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Carbon Exchange between Atmosphere and Biosphere"</span>)</span>
+<span id="cb34-48"><a href="global-carbon-cycle.html#cb34-48" tabindex="-1"></a></span>
+<span id="cb34-49"><a href="global-carbon-cycle.html#cb34-49" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Atmosphere"</span>, <span class="st">"Biosphere"</span>), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"green"</span>), <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div>
 </div>
 <div id="exercise-2-25-points" class="section level2" number="3.2">
 <h2>
@@ -135,7 +135,7 @@
 <ul>
 <li>Extend the model you built above by adding two additional pools, one for the ocean mixed layer and one for the ocean deep layer.</li>
 </ul>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 </div>
 <div id="exercise-3-25-points-1" class="section level2" number="3.3">
@@ -145,7 +145,7 @@
 <ul>
 <li>Next, run the same model, but with the pool sizes provided in our textbook in Figure 5.2 on page 75.</li>
 </ul>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 </div>
 <div id="exercise-4-25-points" class="section level2" number="3.4">
@@ -162,12 +162,12 @@ abline(h = yd, col = "black", lty = 2)</code></pre>
 <ul>
 <li>Enhance the readability of your Figure by reducing the y-axis range to a maximum value of 7000 GtC:</li>
 </ul>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Change the length of the time axis to evaluate whether the amount of carbon in the atmosphere will ever return to its initial value.</li>
 </ul>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 </div>
 <div id="exercise-5-for-graduate-students-100-points" class="section level2" number="3.5">

@@ -73,130 +73,130 @@
 <span class="header-section-number">2.1</span> Exercise (1) (25 Points)<a class="anchor" aria-label="anchor" href="#exercise-1-25-points"><i class="fas fa-link"></i></a>
 </h2>
 <p>The energy of a photon (<span class="math inline">\(E\)</span>) is a function of its wavelength (<span class="math inline">\(\lambda\)</span>): <span class="math display">\[E = h \frac{c}{\lambda}\]</span> where <span class="math inline">\(h\)</span> is Planck’s constant (<span class="math inline">\(h = 6.63 \times 10^{-34}\)</span> J s) and <span class="math inline">\(c\)</span> is the speed of light (<span class="math inline">\(c = 3 \times 10^8\)</span> m s<span class="math inline">\(^{-1}\)</span>). Plot the energy of a photon as a function of wavelength, ranging from 0.1 to 2.0 <span class="math inline">\(\mu\)</span>m.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="energy-balance.html#cb18-1" tabindex="-1"></a><span class="co"># constants</span></span>
-<span id="cb18-2"><a href="energy-balance.html#cb18-2" tabindex="-1"></a>h <span class="ot">&lt;-</span> ___ <span class="co"># Planck's constant (J s)</span></span>
-<span id="cb18-3"><a href="energy-balance.html#cb18-3" tabindex="-1"></a>c <span class="ot">&lt;-</span> ___ <span class="co"># speed of light (m s-1)</span></span>
-<span id="cb18-4"><a href="energy-balance.html#cb18-4" tabindex="-1"></a></span>
-<span id="cb18-5"><a href="energy-balance.html#cb18-5" tabindex="-1"></a><span class="co"># variable</span></span>
-<span id="cb18-6"><a href="energy-balance.html#cb18-6" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> ___ <span class="co"># wavelength (m)</span></span>
-<span id="cb18-7"><a href="energy-balance.html#cb18-7" tabindex="-1"></a></span>
-<span id="cb18-8"><a href="energy-balance.html#cb18-8" tabindex="-1"></a><span class="co"># function</span></span>
-<span id="cb18-9"><a href="energy-balance.html#cb18-9" tabindex="-1"></a>E <span class="ot">&lt;-</span> ___</span>
-<span id="cb18-10"><a href="energy-balance.html#cb18-10" tabindex="-1"></a></span>
-<span id="cb18-11"><a href="energy-balance.html#cb18-11" tabindex="-1"></a><span class="co"># plot</span></span>
-<span id="cb18-12"><a href="energy-balance.html#cb18-12" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> <span class="st">"Wavelength ($mu$m)"</span></span>
-<span id="cb18-13"><a href="energy-balance.html#cb18-13" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> <span class="st">"Energy of a photon (J)"</span></span>
-<span id="cb18-14"><a href="energy-balance.html#cb18-14" tabindex="-1"></a></span>
-<span id="cb18-15"><a href="energy-balance.html#cb18-15" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.xlab)</span>
-<span id="cb18-16"><a href="energy-balance.html#cb18-16" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.ylab)</span>
-<span id="cb18-17"><a href="energy-balance.html#cb18-17" tabindex="-1"></a></span>
-<span id="cb18-18"><a href="energy-balance.html#cb18-18" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
-<span id="cb18-19"><a href="energy-balance.html#cb18-19" tabindex="-1"></a><span class="fu">plot</span>(<span class="at">x =</span> lambda, <span class="at">y =</span> E, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">xlab =</span> my.xlab, <span class="at">ylab =</span> my.ylab)</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="energy-balance.html#cb17-1" tabindex="-1"></a><span class="co"># constants</span></span>
+<span id="cb17-2"><a href="energy-balance.html#cb17-2" tabindex="-1"></a>h <span class="ot">&lt;-</span> ___ <span class="co"># Planck's constant (J s)</span></span>
+<span id="cb17-3"><a href="energy-balance.html#cb17-3" tabindex="-1"></a>c <span class="ot">&lt;-</span> ___ <span class="co"># speed of light (m s-1)</span></span>
+<span id="cb17-4"><a href="energy-balance.html#cb17-4" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="energy-balance.html#cb17-5" tabindex="-1"></a><span class="co"># variable</span></span>
+<span id="cb17-6"><a href="energy-balance.html#cb17-6" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> ___ <span class="co"># wavelength (m)</span></span>
+<span id="cb17-7"><a href="energy-balance.html#cb17-7" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="energy-balance.html#cb17-8" tabindex="-1"></a><span class="co"># function</span></span>
+<span id="cb17-9"><a href="energy-balance.html#cb17-9" tabindex="-1"></a>E <span class="ot">&lt;-</span> ___</span>
+<span id="cb17-10"><a href="energy-balance.html#cb17-10" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="energy-balance.html#cb17-11" tabindex="-1"></a><span class="co"># plot</span></span>
+<span id="cb17-12"><a href="energy-balance.html#cb17-12" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> <span class="st">"Wavelength ($mu$m)"</span></span>
+<span id="cb17-13"><a href="energy-balance.html#cb17-13" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> <span class="st">"Energy of a photon (J)"</span></span>
+<span id="cb17-14"><a href="energy-balance.html#cb17-14" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="energy-balance.html#cb17-15" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.xlab)</span>
+<span id="cb17-16"><a href="energy-balance.html#cb17-16" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.ylab)</span>
+<span id="cb17-17"><a href="energy-balance.html#cb17-17" tabindex="-1"></a></span>
+<span id="cb17-18"><a href="energy-balance.html#cb17-18" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
+<span id="cb17-19"><a href="energy-balance.html#cb17-19" tabindex="-1"></a><span class="fu">plot</span>(<span class="at">x =</span> lambda, <span class="at">y =</span> E, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">xlab =</span> my.xlab, <span class="at">ylab =</span> my.ylab)</span></code></pre></div>
 <p>Planck’s function of spectral irradiance is given as:</p>
 <p><span class="math display">\[ I(\lambda) = \frac{2 \pi h c^2}{\lambda^5}\frac{1}{\exp\left(  \frac{h c}{\lambda k_B T} \right)-1}\]</span>
 Plot this function for wavelengths ranging from 0 to 1 <span class="math inline">\(\mu\)</span>m and for different temperatures between 3000 and 6000 Kelvin.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="energy-balance.html#cb20-1" tabindex="-1"></a><span class="co"># constants</span></span>
-<span id="cb20-2"><a href="energy-balance.html#cb20-2" tabindex="-1"></a>h <span class="ot">&lt;-</span> ___ <span class="co"># Planck's constant (J s)</span></span>
-<span id="cb20-3"><a href="energy-balance.html#cb20-3" tabindex="-1"></a>kB <span class="ot">&lt;-</span> ___ <span class="co"># Boltzmann constant (J K-1)</span></span>
-<span id="cb20-4"><a href="energy-balance.html#cb20-4" tabindex="-1"></a>c <span class="ot">&lt;-</span> ___ <span class="co"># speed of light (m s-1)</span></span>
-<span id="cb20-5"><a href="energy-balance.html#cb20-5" tabindex="-1"></a></span>
-<span id="cb20-6"><a href="energy-balance.html#cb20-6" tabindex="-1"></a><span class="co"># variables</span></span>
-<span id="cb20-7"><a href="energy-balance.html#cb20-7" tabindex="-1"></a>T <span class="ot">&lt;-</span> ___ <span class="co"># temperature (K)</span></span>
-<span id="cb20-8"><a href="energy-balance.html#cb20-8" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> ___ <span class="co"># wavelength (m)</span></span>
-<span id="cb20-9"><a href="energy-balance.html#cb20-9" tabindex="-1"></a></span>
-<span id="cb20-10"><a href="energy-balance.html#cb20-10" tabindex="-1"></a><span class="co"># Planck's function</span></span>
-<span id="cb20-11"><a href="energy-balance.html#cb20-11" tabindex="-1"></a></span>
-<span id="cb20-12"><a href="energy-balance.html#cb20-12" tabindex="-1"></a>my.fun <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda, T){</span>
-<span id="cb20-13"><a href="energy-balance.html#cb20-13" tabindex="-1"></a>  I <span class="ot">&lt;-</span> ___</span>
-<span id="cb20-14"><a href="energy-balance.html#cb20-14" tabindex="-1"></a>  <span class="fu">return</span>(I)</span>
-<span id="cb20-15"><a href="energy-balance.html#cb20-15" tabindex="-1"></a>}</span>
-<span id="cb20-16"><a href="energy-balance.html#cb20-16" tabindex="-1"></a></span>
-<span id="cb20-17"><a href="energy-balance.html#cb20-17" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">outer</span>(lambda, T, my.fun)</span>
-<span id="cb20-18"><a href="energy-balance.html#cb20-18" tabindex="-1"></a></span>
-<span id="cb20-19"><a href="energy-balance.html#cb20-19" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> <span class="st">"Wavelength ($mu$m)"</span></span>
-<span id="cb20-20"><a href="energy-balance.html#cb20-20" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> <span class="st">"Spectral Irradiance (W m$^{-2} mu$m$^{-1}$)"</span></span>
-<span id="cb20-21"><a href="energy-balance.html#cb20-21" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.xlab)</span>
-<span id="cb20-22"><a href="energy-balance.html#cb20-22" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.ylab)</span>
-<span id="cb20-23"><a href="energy-balance.html#cb20-23" tabindex="-1"></a></span>
-<span id="cb20-24"><a href="energy-balance.html#cb20-24" tabindex="-1"></a>my.col <span class="ot">&lt;-</span> <span class="fu">rev</span>(viridis<span class="sc">::</span><span class="fu">plasma</span>(<span class="at">n =</span> <span class="fu">ncol</span>(data)))</span>
-<span id="cb20-25"><a href="energy-balance.html#cb20-25" tabindex="-1"></a></span>
-<span id="cb20-26"><a href="energy-balance.html#cb20-26" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
-<span id="cb20-27"><a href="energy-balance.html#cb20-27" tabindex="-1"></a><span class="fu">matplot</span>(<span class="at">x =</span> lambda <span class="sc">*</span> <span class="dv">10</span><span class="sc">^</span><span class="dv">6</span>, <span class="at">y =</span> data <span class="sc">/</span> <span class="dv">10</span><span class="sc">^</span><span class="dv">6</span>, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">col =</span> my.col,</span>
-<span id="cb20-28"><a href="energy-balance.html#cb20-28" tabindex="-1"></a>        <span class="at">xlab =</span> my.xlab, <span class="at">ylab =</span> my.ylab)</span>
-<span id="cb20-29"><a href="energy-balance.html#cb20-29" tabindex="-1"></a></span>
-<span id="cb20-30"><a href="energy-balance.html#cb20-30" tabindex="-1"></a>legend.text <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"T ="</span>, T, <span class="st">"K"</span>, <span class="at">sep =</span> <span class="st">" "</span>)</span>
-<span id="cb20-31"><a href="energy-balance.html#cb20-31" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> legend.text, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> my.col, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="energy-balance.html#cb19-1" tabindex="-1"></a><span class="co"># constants</span></span>
+<span id="cb19-2"><a href="energy-balance.html#cb19-2" tabindex="-1"></a>h <span class="ot">&lt;-</span> ___ <span class="co"># Planck's constant (J s)</span></span>
+<span id="cb19-3"><a href="energy-balance.html#cb19-3" tabindex="-1"></a>kB <span class="ot">&lt;-</span> ___ <span class="co"># Boltzmann constant (J K-1)</span></span>
+<span id="cb19-4"><a href="energy-balance.html#cb19-4" tabindex="-1"></a>c <span class="ot">&lt;-</span> ___ <span class="co"># speed of light (m s-1)</span></span>
+<span id="cb19-5"><a href="energy-balance.html#cb19-5" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="energy-balance.html#cb19-6" tabindex="-1"></a><span class="co"># variables</span></span>
+<span id="cb19-7"><a href="energy-balance.html#cb19-7" tabindex="-1"></a>T <span class="ot">&lt;-</span> ___ <span class="co"># temperature (K)</span></span>
+<span id="cb19-8"><a href="energy-balance.html#cb19-8" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> ___ <span class="co"># wavelength (m)</span></span>
+<span id="cb19-9"><a href="energy-balance.html#cb19-9" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="energy-balance.html#cb19-10" tabindex="-1"></a><span class="co"># Planck's function</span></span>
+<span id="cb19-11"><a href="energy-balance.html#cb19-11" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="energy-balance.html#cb19-12" tabindex="-1"></a>my.fun <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda, T){</span>
+<span id="cb19-13"><a href="energy-balance.html#cb19-13" tabindex="-1"></a>  I <span class="ot">&lt;-</span> ___</span>
+<span id="cb19-14"><a href="energy-balance.html#cb19-14" tabindex="-1"></a>  <span class="fu">return</span>(I)</span>
+<span id="cb19-15"><a href="energy-balance.html#cb19-15" tabindex="-1"></a>}</span>
+<span id="cb19-16"><a href="energy-balance.html#cb19-16" tabindex="-1"></a></span>
+<span id="cb19-17"><a href="energy-balance.html#cb19-17" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">outer</span>(lambda, T, my.fun)</span>
+<span id="cb19-18"><a href="energy-balance.html#cb19-18" tabindex="-1"></a></span>
+<span id="cb19-19"><a href="energy-balance.html#cb19-19" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> <span class="st">"Wavelength ($mu$m)"</span></span>
+<span id="cb19-20"><a href="energy-balance.html#cb19-20" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> <span class="st">"Spectral Irradiance (W m$^{-2} mu$m$^{-1}$)"</span></span>
+<span id="cb19-21"><a href="energy-balance.html#cb19-21" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.xlab)</span>
+<span id="cb19-22"><a href="energy-balance.html#cb19-22" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.ylab)</span>
+<span id="cb19-23"><a href="energy-balance.html#cb19-23" tabindex="-1"></a></span>
+<span id="cb19-24"><a href="energy-balance.html#cb19-24" tabindex="-1"></a>my.col <span class="ot">&lt;-</span> <span class="fu">rev</span>(viridis<span class="sc">::</span><span class="fu">plasma</span>(<span class="at">n =</span> <span class="fu">ncol</span>(data)))</span>
+<span id="cb19-25"><a href="energy-balance.html#cb19-25" tabindex="-1"></a></span>
+<span id="cb19-26"><a href="energy-balance.html#cb19-26" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
+<span id="cb19-27"><a href="energy-balance.html#cb19-27" tabindex="-1"></a><span class="fu">matplot</span>(<span class="at">x =</span> lambda <span class="sc">*</span> <span class="dv">10</span><span class="sc">^</span><span class="dv">6</span>, <span class="at">y =</span> data <span class="sc">/</span> <span class="dv">10</span><span class="sc">^</span><span class="dv">6</span>, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">col =</span> my.col,</span>
+<span id="cb19-28"><a href="energy-balance.html#cb19-28" tabindex="-1"></a>        <span class="at">xlab =</span> my.xlab, <span class="at">ylab =</span> my.ylab)</span>
+<span id="cb19-29"><a href="energy-balance.html#cb19-29" tabindex="-1"></a></span>
+<span id="cb19-30"><a href="energy-balance.html#cb19-30" tabindex="-1"></a>legend.text <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"T ="</span>, T, <span class="st">"K"</span>, <span class="at">sep =</span> <span class="st">" "</span>)</span>
+<span id="cb19-31"><a href="energy-balance.html#cb19-31" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> legend.text, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> my.col, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div>
 <p>Plot Wien’s law for a temperature range of 100 to 6000 Kelvin.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
-<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="energy-balance.html#cb22-1" tabindex="-1"></a>T <span class="ot">&lt;-</span> ___</span>
-<span id="cb22-2"><a href="energy-balance.html#cb22-2" tabindex="-1"></a>lambdaMax <span class="ot">&lt;-</span> ___</span>
-<span id="cb22-3"><a href="energy-balance.html#cb22-3" tabindex="-1"></a></span>
-<span id="cb22-4"><a href="energy-balance.html#cb22-4" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> <span class="st">"Temperature (K)"</span></span>
-<span id="cb22-5"><a href="energy-balance.html#cb22-5" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> <span class="st">"Wavelength ($mu$m)"</span></span>
-<span id="cb22-6"><a href="energy-balance.html#cb22-6" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.xlab)</span>
-<span id="cb22-7"><a href="energy-balance.html#cb22-7" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.ylab)</span>
-<span id="cb22-8"><a href="energy-balance.html#cb22-8" tabindex="-1"></a></span>
-<span id="cb22-9"><a href="energy-balance.html#cb22-9" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
-<span id="cb22-10"><a href="energy-balance.html#cb22-10" tabindex="-1"></a><span class="fu">plot</span>(<span class="at">x =</span> T, <span class="at">y =</span> lambdaMax, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">xlab =</span> my.xlab, <span class="at">ylab =</span> my.ylab)</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="energy-balance.html#cb21-1" tabindex="-1"></a>T <span class="ot">&lt;-</span> ___</span>
+<span id="cb21-2"><a href="energy-balance.html#cb21-2" tabindex="-1"></a>lambdaMax <span class="ot">&lt;-</span> ___</span>
+<span id="cb21-3"><a href="energy-balance.html#cb21-3" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="energy-balance.html#cb21-4" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> <span class="st">"Temperature (K)"</span></span>
+<span id="cb21-5"><a href="energy-balance.html#cb21-5" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> <span class="st">"Wavelength ($mu$m)"</span></span>
+<span id="cb21-6"><a href="energy-balance.html#cb21-6" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.xlab)</span>
+<span id="cb21-7"><a href="energy-balance.html#cb21-7" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.ylab)</span>
+<span id="cb21-8"><a href="energy-balance.html#cb21-8" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="energy-balance.html#cb21-9" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
+<span id="cb21-10"><a href="energy-balance.html#cb21-10" tabindex="-1"></a><span class="fu">plot</span>(<span class="at">x =</span> T, <span class="at">y =</span> lambdaMax, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">xlab =</span> my.xlab, <span class="at">ylab =</span> my.ylab)</span></code></pre></div>
 <p>Using the Stefan-Boltzmann law, show how the power per area emitted by a body as a function of temperature, ranging from 100K to 6000K.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
-<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="energy-balance.html#cb24-1" tabindex="-1"></a><span class="co"># constant</span></span>
-<span id="cb24-2"><a href="energy-balance.html#cb24-2" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> ___ <span class="co"># Stefan-Boltzmann constant (W m-2 K-4)</span></span>
-<span id="cb24-3"><a href="energy-balance.html#cb24-3" tabindex="-1"></a></span>
-<span id="cb24-4"><a href="energy-balance.html#cb24-4" tabindex="-1"></a><span class="co"># variable</span></span>
-<span id="cb24-5"><a href="energy-balance.html#cb24-5" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">100</span>,<span class="dv">6000</span>,<span class="dv">1</span>)</span>
-<span id="cb24-6"><a href="energy-balance.html#cb24-6" tabindex="-1"></a></span>
-<span id="cb24-7"><a href="energy-balance.html#cb24-7" tabindex="-1"></a><span class="co"># function</span></span>
-<span id="cb24-8"><a href="energy-balance.html#cb24-8" tabindex="-1"></a></span>
-<span id="cb24-9"><a href="energy-balance.html#cb24-9" tabindex="-1"></a>E <span class="ot">&lt;-</span> ___</span>
-<span id="cb24-10"><a href="energy-balance.html#cb24-10" tabindex="-1"></a></span>
-<span id="cb24-11"><a href="energy-balance.html#cb24-11" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> <span class="st">"Temperature (K)"</span></span>
-<span id="cb24-12"><a href="energy-balance.html#cb24-12" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> <span class="st">"Irradiance (W m$^{-2}$)"</span></span>
-<span id="cb24-13"><a href="energy-balance.html#cb24-13" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.xlab)</span>
-<span id="cb24-14"><a href="energy-balance.html#cb24-14" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.ylab)</span>
-<span id="cb24-15"><a href="energy-balance.html#cb24-15" tabindex="-1"></a></span>
-<span id="cb24-16"><a href="energy-balance.html#cb24-16" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
-<span id="cb24-17"><a href="energy-balance.html#cb24-17" tabindex="-1"></a><span class="fu">plot</span>(<span class="at">x =</span> T, <span class="at">y =</span> E, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">xlab =</span> my.xlab, <span class="at">ylab =</span> my.ylab)</span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="energy-balance.html#cb23-1" tabindex="-1"></a><span class="co"># constant</span></span>
+<span id="cb23-2"><a href="energy-balance.html#cb23-2" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> ___ <span class="co"># Stefan-Boltzmann constant (W m-2 K-4)</span></span>
+<span id="cb23-3"><a href="energy-balance.html#cb23-3" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="energy-balance.html#cb23-4" tabindex="-1"></a><span class="co"># variable</span></span>
+<span id="cb23-5"><a href="energy-balance.html#cb23-5" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">100</span>,<span class="dv">6000</span>,<span class="dv">1</span>)</span>
+<span id="cb23-6"><a href="energy-balance.html#cb23-6" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="energy-balance.html#cb23-7" tabindex="-1"></a><span class="co"># function</span></span>
+<span id="cb23-8"><a href="energy-balance.html#cb23-8" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="energy-balance.html#cb23-9" tabindex="-1"></a>E <span class="ot">&lt;-</span> ___</span>
+<span id="cb23-10"><a href="energy-balance.html#cb23-10" tabindex="-1"></a></span>
+<span id="cb23-11"><a href="energy-balance.html#cb23-11" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> <span class="st">"Temperature (K)"</span></span>
+<span id="cb23-12"><a href="energy-balance.html#cb23-12" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> <span class="st">"Irradiance (W m$^{-2}$)"</span></span>
+<span id="cb23-13"><a href="energy-balance.html#cb23-13" tabindex="-1"></a>my.xlab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.xlab)</span>
+<span id="cb23-14"><a href="energy-balance.html#cb23-14" tabindex="-1"></a>my.ylab <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(my.ylab)</span>
+<span id="cb23-15"><a href="energy-balance.html#cb23-15" tabindex="-1"></a></span>
+<span id="cb23-16"><a href="energy-balance.html#cb23-16" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">5</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
+<span id="cb23-17"><a href="energy-balance.html#cb23-17" tabindex="-1"></a><span class="fu">plot</span>(<span class="at">x =</span> T, <span class="at">y =</span> E, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">xlab =</span> my.xlab, <span class="at">ylab =</span> my.ylab)</span></code></pre></div>
 </div>
 <div id="exercise-2-50-points" class="section level2" number="2.2">
 <h2>
 <span class="header-section-number">2.2</span> Exercise (2) (50 Points)<a class="anchor" aria-label="anchor" href="#exercise-2-50-points"><i class="fas fa-link"></i></a>
 </h2>
 <p>A sphere with a radius of 1 m has temperature of 100<span class="math inline">\(^{\circ}\)</span>C. How much power is it radiating?</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <p>Consider two stars that have the spectra shown below.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Q: Using Wien’s displacement law, estimate the temperature of the star with the spectrum given by the red line.</li>
 <li>A: ___</li>
 </ul>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Q: The surface of our sun has a mean temperature of about 5778K. The sun’s radius is about 695,700 km. How much power is our sun radiating?</li>
 </ul>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <p>What is the characteristic wavelength of the sun expressed in micro meters?</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Q: Imagine that the sun had a radius twice as large as it does at present, but the sun emitted the same total amount of energy. What temperature would the sun have to be?</li>
 </ul>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Q: Calculate the solar constant. Assume that the sun’s radius equals 6.957 <span class="math inline">\(\times\)</span> 10<span class="math inline">\(^8\)</span> m and the temperature of the photosphere equals 5778K.</li>
 </ul>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 </div>
 <div id="exercise-3-25-points" class="section level2" number="2.3">
@@ -206,17 +206,17 @@ Plot this function for wavelengths ranging from 0 to 1 <span class="math inline"
 <ul>
 <li>Q: Estimate the earth’s surface temperature using the n-layer model and the following inputs: solar constant: 1360 W m<sup>-2</sup>, planetary albedo = 0.3 (-), n = 0.65.</li>
 </ul>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Q: Using the same data as in the exercise above, calculate the impact of the natural greenhouse gas effect on the earth’s surface temperature.</li>
 </ul>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 </div>
-<div id="exercise-4-for-graduate-students-100-points-1" class="section level2" number="2.4">
+<div id="exercise-4-for-graduate-students-100-points" class="section level2" number="2.4">
 <h2>
-<span class="header-section-number">2.4</span> Exercise (4) for graduate students (100 Points)<a class="anchor" aria-label="anchor" href="#exercise-4-for-graduate-students-100-points-1"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.4</span> Exercise (4) for graduate students (100 Points)<a class="anchor" aria-label="anchor" href="#exercise-4-for-graduate-students-100-points"><i class="fas fa-link"></i></a>
 </h2>
 <ul>
 <li>Q: Explain how and why the solar luminosity of the sun has changed over the last 4.5 billion years. To what extent did the change in solar luminosity affect global mean surface temperature?</li>
@@ -234,7 +234,7 @@ Plot this function for wavelengths ranging from 0 to 1 <span class="math inline"
 <li><a class="nav-link" href="#exercise-1-25-points"><span class="header-section-number">2.1</span> Exercise (1) (25 Points)</a></li>
 <li><a class="nav-link" href="#exercise-2-50-points"><span class="header-section-number">2.2</span> Exercise (2) (50 Points)</a></li>
 <li><a class="nav-link" href="#exercise-3-25-points"><span class="header-section-number">2.3</span> Exercise (3) (25 Points)</a></li>
-<li><a class="nav-link" href="#exercise-4-for-graduate-students-100-points-1"><span class="header-section-number">2.4</span> Exercise (4) for graduate students (100 Points)</a></li>
+<li><a class="nav-link" href="#exercise-4-for-graduate-students-100-points"><span class="header-section-number">2.4</span> Exercise (4) for graduate students (100 Points)</a></li>
 </ul>
 
       <div class="book-extra">

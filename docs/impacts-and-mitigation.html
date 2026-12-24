@@ -137,7 +137,7 @@
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 </div>
 <div id="exercise-2-25-points-1" class="section level2" number="6.2">
@@ -147,7 +147,7 @@
 <p>In this exercise you will explore climate change mitigation pathways that are consistent with the 2015 Paris Agreement. The pathways are used in the <a href="https://www.ipcc.ch/site/assets/uploads/sites/2/2022/06/SR15_Full_Report_LR.pdf">Special Report on Global Warming of 1.5<span class="math inline">\(^{\circ}\)</span>C (SR15)</a> by the Intergovernmental Panel on Climate Change (IPCC) published in 2018. The datasets are documented <a href="https://data.ene.iiasa.ac.at/iamc-1.5c-explorer/#/docs">here</a>. You can access the data here: <a href="https://data.ene.iiasa.ac.at/iamc-1.5c-explorer/#/downloads">Integrated Assessment Modeling Consortium scenario explorer</a>. We will be looking at the following file:</p>
 <pre><code>iamc15_scenario_data_world_r2.0.xlsx</code></pre>
 <p>Run the code chunk below to explore the content of the file.</p>
-<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span>warn<span class="op">=</span><span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span>list <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -192,59 +192,59 @@
 <span class="header-section-number">6.3</span> Exercise (3) (25 Points)<a class="anchor" aria-label="anchor" href="#exercise-3-25-points-2"><i class="fas fa-link"></i></a>
 </h2>
 <p>Show the probability that global mean surface temperature will exceed 1.5 degrees. To answer this question, you need to replace the variable CO2 emissions (<code>Emissions|CO2</code>) with the probability that our selected scenarios will exceed our 1.5 Degrees Celsius warming target (<code>AR5 climate diagnostics|Temperature|Exceedance Probability|1.5 °C|MAGICC6</code>):</p>
-<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
-<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="impacts-and-mitigation.html#cb70-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">warn=</span><span class="sc">-</span><span class="dv">1</span>)</span>
-<span id="cb70-2"><a href="impacts-and-mitigation.html#cb70-2" tabindex="-1"></a></span>
-<span id="cb70-3"><a href="impacts-and-mitigation.html#cb70-3" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span>
-<span id="cb70-4"><a href="impacts-and-mitigation.html#cb70-4" tabindex="-1"></a><span class="fu">library</span>(mipplot)</span>
-<span id="cb70-5"><a href="impacts-and-mitigation.html#cb70-5" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb70-6"><a href="impacts-and-mitigation.html#cb70-6" tabindex="-1"></a></span>
-<span id="cb70-7"><a href="impacts-and-mitigation.html#cb70-7" tabindex="-1"></a>myFile <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"data"</span>, <span class="st">"iamc15_scenario_data_world_r2.0.xlsx"</span>) </span>
-<span id="cb70-8"><a href="impacts-and-mitigation.html#cb70-8" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_iamc_xlsx</span>(myFile, <span class="at">sheet =</span> <span class="dv">2</span>)</span>
-<span id="cb70-9"><a href="impacts-and-mitigation.html#cb70-9" tabindex="-1"></a></span>
-<span id="cb70-10"><a href="impacts-and-mitigation.html#cb70-10" tabindex="-1"></a>data_subset <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
-<span id="cb70-11"><a href="impacts-and-mitigation.html#cb70-11" tabindex="-1"></a><span class="fu">filter</span>( model <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"REMIND-MAgPIE 1.7-3.0"</span>) ) <span class="sc">%&gt;%</span></span>
-<span id="cb70-12"><a href="impacts-and-mitigation.html#cb70-12" tabindex="-1"></a><span class="fu">filter</span>(<span class="dv">2000</span> <span class="sc">&lt;=</span> period) <span class="sc">%&gt;%</span></span>
-<span id="cb70-13"><a href="impacts-and-mitigation.html#cb70-13" tabindex="-1"></a><span class="fu">filter</span>(period <span class="sc">&lt;=</span> <span class="dv">2100</span>)</span>
-<span id="cb70-14"><a href="impacts-and-mitigation.html#cb70-14" tabindex="-1"></a></span>
-<span id="cb70-15"><a href="impacts-and-mitigation.html#cb70-15" tabindex="-1"></a><span class="fu">mipplot_line</span>(</span>
-<span id="cb70-16"><a href="impacts-and-mitigation.html#cb70-16" tabindex="-1"></a>data_subset,</span>
-<span id="cb70-17"><a href="impacts-and-mitigation.html#cb70-17" tabindex="-1"></a><span class="at">variable =</span> ___,</span>
-<span id="cb70-18"><a href="impacts-and-mitigation.html#cb70-18" tabindex="-1"></a><span class="at">scenario =</span> <span class="fu">c</span>(<span class="st">"SMP_1p5C_Def"</span>, <span class="st">"SMP_2C_Def"</span>, <span class="st">"SMP_REF_Def"</span>),</span>
-<span id="cb70-19"><a href="impacts-and-mitigation.html#cb70-19" tabindex="-1"></a><span class="at">region =</span> <span class="fu">c</span>(<span class="st">"World"</span>),</span>
-<span id="cb70-20"><a href="impacts-and-mitigation.html#cb70-20" tabindex="-1"></a><span class="at">legend =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb70-21"><a href="impacts-and-mitigation.html#cb70-21" tabindex="-1"></a><span class="at">axis_year_text_angle =</span> <span class="dv">0</span>,</span>
-<span id="cb70-22"><a href="impacts-and-mitigation.html#cb70-22" tabindex="-1"></a><span class="at">language =</span> <span class="st">'en'</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="impacts-and-mitigation.html#cb69-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">warn=</span><span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb69-2"><a href="impacts-and-mitigation.html#cb69-2" tabindex="-1"></a></span>
+<span id="cb69-3"><a href="impacts-and-mitigation.html#cb69-3" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span>
+<span id="cb69-4"><a href="impacts-and-mitigation.html#cb69-4" tabindex="-1"></a><span class="fu">library</span>(mipplot)</span>
+<span id="cb69-5"><a href="impacts-and-mitigation.html#cb69-5" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb69-6"><a href="impacts-and-mitigation.html#cb69-6" tabindex="-1"></a></span>
+<span id="cb69-7"><a href="impacts-and-mitigation.html#cb69-7" tabindex="-1"></a>myFile <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"data"</span>, <span class="st">"iamc15_scenario_data_world_r2.0.xlsx"</span>) </span>
+<span id="cb69-8"><a href="impacts-and-mitigation.html#cb69-8" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_iamc_xlsx</span>(myFile, <span class="at">sheet =</span> <span class="dv">2</span>)</span>
+<span id="cb69-9"><a href="impacts-and-mitigation.html#cb69-9" tabindex="-1"></a></span>
+<span id="cb69-10"><a href="impacts-and-mitigation.html#cb69-10" tabindex="-1"></a>data_subset <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb69-11"><a href="impacts-and-mitigation.html#cb69-11" tabindex="-1"></a><span class="fu">filter</span>( model <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"REMIND-MAgPIE 1.7-3.0"</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb69-12"><a href="impacts-and-mitigation.html#cb69-12" tabindex="-1"></a><span class="fu">filter</span>(<span class="dv">2000</span> <span class="sc">&lt;=</span> period) <span class="sc">%&gt;%</span></span>
+<span id="cb69-13"><a href="impacts-and-mitigation.html#cb69-13" tabindex="-1"></a><span class="fu">filter</span>(period <span class="sc">&lt;=</span> <span class="dv">2100</span>)</span>
+<span id="cb69-14"><a href="impacts-and-mitigation.html#cb69-14" tabindex="-1"></a></span>
+<span id="cb69-15"><a href="impacts-and-mitigation.html#cb69-15" tabindex="-1"></a><span class="fu">mipplot_line</span>(</span>
+<span id="cb69-16"><a href="impacts-and-mitigation.html#cb69-16" tabindex="-1"></a>data_subset,</span>
+<span id="cb69-17"><a href="impacts-and-mitigation.html#cb69-17" tabindex="-1"></a><span class="at">variable =</span> ___,</span>
+<span id="cb69-18"><a href="impacts-and-mitigation.html#cb69-18" tabindex="-1"></a><span class="at">scenario =</span> <span class="fu">c</span>(<span class="st">"SMP_1p5C_Def"</span>, <span class="st">"SMP_2C_Def"</span>, <span class="st">"SMP_REF_Def"</span>),</span>
+<span id="cb69-19"><a href="impacts-and-mitigation.html#cb69-19" tabindex="-1"></a><span class="at">region =</span> <span class="fu">c</span>(<span class="st">"World"</span>),</span>
+<span id="cb69-20"><a href="impacts-and-mitigation.html#cb69-20" tabindex="-1"></a><span class="at">legend =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb69-21"><a href="impacts-and-mitigation.html#cb69-21" tabindex="-1"></a><span class="at">axis_year_text_angle =</span> <span class="dv">0</span>,</span>
+<span id="cb69-22"><a href="impacts-and-mitigation.html#cb69-22" tabindex="-1"></a><span class="at">language =</span> <span class="st">'en'</span>)</span></code></pre></div>
 <ul>
 <li>Q: What are the projections for the carbon price and how do the values compare to Canada’s carbon tax? (variable: <code>Price|Carbon</code>)</li>
 <li>A: ___</li>
 </ul>
-<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Q: How does the carbon price change over time?</li>
 <li>A: ___</li>
 </ul>
-<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Q: How do we generate negative emissions? To answer this question, explore the role of forests (variable: <code>Land Cover|Forest</code>, <code>Land Cover|Forest|Natural Forest</code>)</li>
 <li>A: ___</li>
 </ul>
-<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Q: How does the energy supply changes over time (variable: <code>Capacity|Electricity|Solar</code>)?</li>
 <li>A: ___</li>
 </ul>
-<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 <ul>
 <li>Q: How important is carbon capture and storage (variable: <code>Carbon Sequestration|CCS</code>)?</li>
 <li>A: ___</li>
 </ul>
-<div class="sourceCode" id="cb75"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
 </div>
 <div id="exercise-4-25-points-1" class="section level2" number="6.4">
@@ -254,30 +254,30 @@
 <ul>
 <li>Explore other variables that you find interesting. Recall that most scenarios are model-specific, and not all variables are available for all models. A complete list of models and variables is given at the bottom of this page.</li>
 </ul>
-<div class="sourceCode" id="cb76"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb75"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add your code here</span></span></code></pre></div>
-<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="impacts-and-mitigation.html#cb77-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">warn=</span><span class="sc">-</span><span class="dv">1</span>)</span>
-<span id="cb77-2"><a href="impacts-and-mitigation.html#cb77-2" tabindex="-1"></a></span>
-<span id="cb77-3"><a href="impacts-and-mitigation.html#cb77-3" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span>
-<span id="cb77-4"><a href="impacts-and-mitigation.html#cb77-4" tabindex="-1"></a><span class="fu">library</span>(mipplot)</span>
-<span id="cb77-5"><a href="impacts-and-mitigation.html#cb77-5" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb77-6"><a href="impacts-and-mitigation.html#cb77-6" tabindex="-1"></a></span>
-<span id="cb77-7"><a href="impacts-and-mitigation.html#cb77-7" tabindex="-1"></a>myFile <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"data"</span>, <span class="st">"iamc15_scenario_data_world_r2.0.xlsx"</span>) </span>
-<span id="cb77-8"><a href="impacts-and-mitigation.html#cb77-8" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_iamc_xlsx</span>(myFile, <span class="at">sheet =</span> <span class="dv">2</span>)</span>
-<span id="cb77-9"><a href="impacts-and-mitigation.html#cb77-9" tabindex="-1"></a></span>
-<span id="cb77-10"><a href="impacts-and-mitigation.html#cb77-10" tabindex="-1"></a>data_subset <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
-<span id="cb77-11"><a href="impacts-and-mitigation.html#cb77-11" tabindex="-1"></a><span class="fu">filter</span>( model <span class="sc">%in%</span> ___ ) <span class="sc">%&gt;%</span></span>
-<span id="cb77-12"><a href="impacts-and-mitigation.html#cb77-12" tabindex="-1"></a><span class="fu">filter</span>(<span class="dv">2000</span> <span class="sc">&lt;=</span> period) <span class="sc">%&gt;%</span></span>
-<span id="cb77-13"><a href="impacts-and-mitigation.html#cb77-13" tabindex="-1"></a><span class="fu">filter</span>(period <span class="sc">&lt;=</span> <span class="dv">2100</span>)</span>
-<span id="cb77-14"><a href="impacts-and-mitigation.html#cb77-14" tabindex="-1"></a></span>
-<span id="cb77-15"><a href="impacts-and-mitigation.html#cb77-15" tabindex="-1"></a><span class="fu">mipplot_line</span>(</span>
-<span id="cb77-16"><a href="impacts-and-mitigation.html#cb77-16" tabindex="-1"></a>data_subset,</span>
-<span id="cb77-17"><a href="impacts-and-mitigation.html#cb77-17" tabindex="-1"></a><span class="at">variable =</span> ___,</span>
-<span id="cb77-18"><a href="impacts-and-mitigation.html#cb77-18" tabindex="-1"></a><span class="at">scenario =</span> <span class="fu">c</span>(<span class="st">"SMP_1p5C_Def"</span>, <span class="st">"SMP_2C_Def"</span>, <span class="st">"SMP_REF_Def"</span>),</span>
-<span id="cb77-19"><a href="impacts-and-mitigation.html#cb77-19" tabindex="-1"></a><span class="at">region =</span> <span class="fu">c</span>(<span class="st">"World"</span>),</span>
-<span id="cb77-20"><a href="impacts-and-mitigation.html#cb77-20" tabindex="-1"></a><span class="at">legend =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb77-21"><a href="impacts-and-mitigation.html#cb77-21" tabindex="-1"></a><span class="at">axis_year_text_angle =</span> <span class="dv">0</span>,</span>
-<span id="cb77-22"><a href="impacts-and-mitigation.html#cb77-22" tabindex="-1"></a><span class="at">language =</span> <span class="st">'en'</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="impacts-and-mitigation.html#cb76-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">warn=</span><span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb76-2"><a href="impacts-and-mitigation.html#cb76-2" tabindex="-1"></a></span>
+<span id="cb76-3"><a href="impacts-and-mitigation.html#cb76-3" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span>
+<span id="cb76-4"><a href="impacts-and-mitigation.html#cb76-4" tabindex="-1"></a><span class="fu">library</span>(mipplot)</span>
+<span id="cb76-5"><a href="impacts-and-mitigation.html#cb76-5" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb76-6"><a href="impacts-and-mitigation.html#cb76-6" tabindex="-1"></a></span>
+<span id="cb76-7"><a href="impacts-and-mitigation.html#cb76-7" tabindex="-1"></a>myFile <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"data"</span>, <span class="st">"iamc15_scenario_data_world_r2.0.xlsx"</span>) </span>
+<span id="cb76-8"><a href="impacts-and-mitigation.html#cb76-8" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_iamc_xlsx</span>(myFile, <span class="at">sheet =</span> <span class="dv">2</span>)</span>
+<span id="cb76-9"><a href="impacts-and-mitigation.html#cb76-9" tabindex="-1"></a></span>
+<span id="cb76-10"><a href="impacts-and-mitigation.html#cb76-10" tabindex="-1"></a>data_subset <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb76-11"><a href="impacts-and-mitigation.html#cb76-11" tabindex="-1"></a><span class="fu">filter</span>( model <span class="sc">%in%</span> ___ ) <span class="sc">%&gt;%</span></span>
+<span id="cb76-12"><a href="impacts-and-mitigation.html#cb76-12" tabindex="-1"></a><span class="fu">filter</span>(<span class="dv">2000</span> <span class="sc">&lt;=</span> period) <span class="sc">%&gt;%</span></span>
+<span id="cb76-13"><a href="impacts-and-mitigation.html#cb76-13" tabindex="-1"></a><span class="fu">filter</span>(period <span class="sc">&lt;=</span> <span class="dv">2100</span>)</span>
+<span id="cb76-14"><a href="impacts-and-mitigation.html#cb76-14" tabindex="-1"></a></span>
+<span id="cb76-15"><a href="impacts-and-mitigation.html#cb76-15" tabindex="-1"></a><span class="fu">mipplot_line</span>(</span>
+<span id="cb76-16"><a href="impacts-and-mitigation.html#cb76-16" tabindex="-1"></a>data_subset,</span>
+<span id="cb76-17"><a href="impacts-and-mitigation.html#cb76-17" tabindex="-1"></a><span class="at">variable =</span> ___,</span>
+<span id="cb76-18"><a href="impacts-and-mitigation.html#cb76-18" tabindex="-1"></a><span class="at">scenario =</span> <span class="fu">c</span>(<span class="st">"SMP_1p5C_Def"</span>, <span class="st">"SMP_2C_Def"</span>, <span class="st">"SMP_REF_Def"</span>),</span>
+<span id="cb76-19"><a href="impacts-and-mitigation.html#cb76-19" tabindex="-1"></a><span class="at">region =</span> <span class="fu">c</span>(<span class="st">"World"</span>),</span>
+<span id="cb76-20"><a href="impacts-and-mitigation.html#cb76-20" tabindex="-1"></a><span class="at">legend =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb76-21"><a href="impacts-and-mitigation.html#cb76-21" tabindex="-1"></a><span class="at">axis_year_text_angle =</span> <span class="dv">0</span>,</span>
+<span id="cb76-22"><a href="impacts-and-mitigation.html#cb76-22" tabindex="-1"></a><span class="at">language =</span> <span class="st">'en'</span>)</span></code></pre></div>
 </div>
 <div id="exercise-5-for-graduate-students-100-points-1" class="section level2" number="6.5">
 <h2>
