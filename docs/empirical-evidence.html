@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 1 Empirical Evidence | Climate Change Science and Policy</title>
+<meta name="author" content="Christian Seiler">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 1 Empirical Evidence | Climate Change Science and Policy">
+<meta property="og:type" content="book">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 1 Empirical Evidence | Climate Change Science and Policy">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<meta name="description" content="This tutorial provides a gentle introduction to the R programming language. You will learn how to import data, select columns, convert units, create plots, and add reference lines. The exercises...">
+<meta property="og:description" content="This tutorial provides a gentle introduction to the R programming language. You will learn how to import data, select columns, convert units, create plots, and add reference lines. The exercises...">
+<meta name="twitter:description" content="This tutorial provides a gentle introduction to the R programming language. You will learn how to import data, select columns, convert units, create plots, and add reference lines. The exercises...">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Climate Change Science and Policy</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">ENSC 480/880 (W 2027)</a></li>
+<li><a class="active" href="empirical-evidence.html"><span class="header-section-number">1</span> Empirical Evidence</a></li>
+<li><a class="" href="energy-balance.html"><span class="header-section-number">2</span> Energy Balance</a></li>
+<li><a class="" href="global-carbon-cycle.html"><span class="header-section-number">3</span> Global Carbon Cycle</a></li>
+<li><a class="" href="climate-sensitivity.html"><span class="header-section-number">4</span> Climate Sensitivity</a></li>
+<li><a class="" href="past-and-future-changes.html"><span class="header-section-number">5</span> Past and Future Changes</a></li>
+<li><a class="" href="impacts-and-mitigation.html"><span class="header-section-number">6</span> Impacts and Mitigation</a></li>
+<li><a class="" href="mid-term-exam.html"><span class="header-section-number">7</span> Mid-term Exam</a></li>
+<li><a class="" href="climate-change-policy.html"><span class="header-section-number">8</span> Climate Change Policy</a></li>
+<li><a class="" href="climate-science-and-policy-history.html"><span class="header-section-number">9</span> Climate Science and Policy History</a></li>
+<li><a class="" href="paris-agreement-i.html"><span class="header-section-number">10</span> Paris Agreement I</a></li>
+<li><a class="" href="paris-agreement-ii.html"><span class="header-section-number">11</span> Paris Agreement II</a></li>
+<li><a class="" href="current-state-of-affairs.html"><span class="header-section-number">12</span> Current State of Affairs</a></li>
+<li><a class="" href="appendix-r-programming-language.html"><span class="header-section-number">13</span> Appendix : R Programming Language</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="empirical-evidence" class="section level1" number="1">
+<h1>
+<span class="header-section-number">1</span> Empirical Evidence<a class="anchor" aria-label="anchor" href="#empirical-evidence"><i class="fas fa-link"></i></a>
+</h1>
+<p>This tutorial provides a gentle introduction to the R programming language. You will learn how to import data, select columns, convert units, create plots, and add reference lines. The exercises use paleoclimatic data, allowing you to develop your R programming skills while exploring concepts related to the lecture topic.</p>
+<div id="queens-university-high-performance-computer" class="section level2" number="1.1">
+<h2>
+<span class="header-section-number">1.1</span> Queen’s University High Performance Computer<a class="anchor" aria-label="anchor" href="#queens-university-high-performance-computer"><i class="fas fa-link"></i></a>
+</h2>
+<p>Follow these steps to run RStudio on Queen’s High Performance Computer:</p>
+<ul>
+<li>Log into: <a href="https://login.cac.queensu.ca/" class="uri">https://login.cac.queensu.ca/</a>
+</li>
+<li>Click on “Jupyter Server”</li>
+<li>Select Python version 3.11.5</li>
+<li>Select your Slurm Account</li>
+<li>Set your Memory (GB) to 16</li>
+<li>Set your Runtime (in hours) to the number of hours you wish to work (e.g. 3)</li>
+<li>Click on “Launch”</li>
+<li>Click on “Connect to Jupyter” once the button appears</li>
+<li>On the top left you see “Filter available modules …”</li>
+<li>Inside that box write “rstudio”</li>
+<li>Under Available Modules, hover over “rstudio-server/4.5” and click on the load button. It is important that you choose version 4.5. No other version will work properly.</li>
+<li>In the Launcher/Notebook, click on the RStudio icon</li>
+<li>A new window appears with RStudio</li>
+<li>Copy the tutorial template to your home directory:</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files.html">file.copy</a></span><span class="op">(</span></span>
+<span>  from <span class="op">=</span> <span class="st">"/global/teaching-project/sg51121000/W01_FirstName_LastName.Rmd"</span>,</span>
+<span>  to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  recursive <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<ul>
+<li><p>Open the <code>W01_FirstName_LastName.Rmd</code> file that you just copied</p></li>
+<li><p>This is a template R Markdown file for completing the tutorial</p></li>
+<li><p>Markdown allows you to integrate text, code, and figures</p></li>
+<li><p>You can run any code inside code chunks and add any comments as text outside the code chunks</p></li>
+<li><p>Each week you will complete one tutorial and submit it in onQ</p></li>
+<li><p>All questions are directly answered in onQ</p></li>
+<li><p>Let’s begin by learning the basic R syntax</p></li>
+</ul>
+</div>
+<div id="rstudio" class="section level2" number="1.2">
+<h2>
+<span class="header-section-number">1.2</span> RStudio<a class="anchor" aria-label="anchor" href="#rstudio"><i class="fas fa-link"></i></a>
+</h2>
+<p>We will use RStudio to work with R. RStudio provides several areas that you will use throughout the course:</p>
+<ul>
+<li>Source: Where you write and save your R code and R Markdown documents.</li>
+<li>Console: Where R executes your code and displays the results.</li>
+<li>Environment: Where you can see the objects that you have created in R.</li>
+<li>Files: Where you can access the files in your current project.</li>
+<li>Plots: Where R displays figures that you create.</li>
+</ul>
+<p>For each code block on this website, insert an <strong>R</strong> chunk in your file using the <strong>Insert</strong> menu. Copy the code <strong>inside</strong> the displayed block into the chunk. Run chunks in order using the green triangle at the upper right. The website shows the code, and your RStudio session runs it.</p>
+<p>Make the requested edits in your own file. Write your answers as regular Markdown text below the relevant code and include units where appropriate. Click <strong>Knit to PDF</strong> to check that the entire file runs from the beginning and that your plots and answers appear in the PDF.</p>
+</div>
+<div id="r-basics" class="section level2" number="1.3">
+<h2>
+<span class="header-section-number">1.3</span> R Basics<a class="anchor" aria-label="anchor" href="#r-basics"><i class="fas fa-link"></i></a>
+</h2>
+<p>In R, you assign a value to an R object using <code>&lt;-</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fl">2</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fl">3</span></span></code></pre></div>
+<p>Once an R object has a value, you can make calculations, e.g.:</p>
+<pre><code># Addition
+c &lt;- a + b
+print(c)
+
+# Subtraction
+c &lt;- a - b
+print(c)
+
+# Multiplication
+c &lt;- a * b
+print(c)
+
+# Division
+c &lt;- a / b
+print(c)
+
+# Exponentiation
+c &lt;- a^b
+print(c)</code></pre>
+<p>In many cases we need to import data for analysis. Let’s practice data import next using a simple example.</p>
+</div>
+<div id="marine-sediments" class="section level2" number="1.4">
+<h2>
+<span class="header-section-number">1.4</span> Marine Sediments<a class="anchor" aria-label="anchor" href="#marine-sediments"><i class="fas fa-link"></i></a>
+</h2>
+<p>The government has invited you to give a brief presentation on whether today’s atmospheric CO<sub>2</sub> concentration and a high-emissions projection for 2100 have precedents in Earth’s past. Use the CO<sub>2</sub> estimates reconstructed from marine archives by <a href="https://www.annualreviews.org/doi/10.1146/annurev-earth-082420-063026">Rae et al. (2021)</a>. The course CSV is based on <a href="https://www.annualreviews.org/doi/suppl/10.1146/annurev-earth-082420-063026">Supplemental Data 1</a>.</p>
+<div id="import-and-inspect-the-csv" class="section level3" number="1.4.1">
+<h3>
+<span class="header-section-number">1.4.1</span> Import and inspect the CSV<a class="anchor" aria-label="anchor" href="#import-and-inspect-the-csv"><i class="fas fa-link"></i></a>
+</h3>
+<p>A CSV is a text file with values separated by commas. <code><a href="https://rdrr.io/r/utils/read.table.html">read.csv()</a></code> reads it into a <strong>data frame</strong>, a table with named columns. The arrow <code>&lt;-</code> assigns a value to a name. Here, <code>marine_file</code> holds the file path and <code>marine</code> holds the imported table. Lines beginning with <code>#</code> are comments. Add the chunk below into your Markdown file. Remember that each chunk begins with three apostrophes followed by the letter r enclosed by curly brackets. Add three apostrophes to mark the end of a code chunk.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">marine_file</span> <span class="op">&lt;-</span> <span class="st">"/global/teaching-project/sg51121000/shared_files/data/ea49_rae_suppl_data1.csv"</span></span>
+<span><span class="va">marine</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="va">marine_file</span><span class="op">)</span></span></code></pre></div>
+<p>You can look at the first few values like this:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">marine</span><span class="op">)</span></span></code></pre></div>
+<p>You can get the column names like this:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">marine</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="make-a-scatterplot" class="section level3" number="1.4.2">
+<h3>
+<span class="header-section-number">1.4.2</span> Make a scatterplot<a class="anchor" aria-label="anchor" href="#make-a-scatterplot"><i class="fas fa-link"></i></a>
+</h3>
+<p>Use <code>$</code> to select a column. The expression <code>marine$age / 1000</code> divides every age by 1,000 to convert it to millions of years (Ma). In <code>plot(x, y)</code>, the first argument goes on the horizontal axis and the second goes on the vertical axis. Add the chunk below</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">age_ma</span> <span class="op">&lt;-</span> <span class="va">marine</span><span class="op">$</span><span class="va">age</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span><span class="va">marine_co2</span> <span class="op">&lt;-</span> <span class="va">marine</span><span class="op">$</span><span class="va">xco2</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">age_ma</span>, <span class="va">marine_co2</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Age (millions of years ago)"</span>,</span>
+<span>     ylab <span class="op">=</span> <span class="st">"Atmospheric CO2 (ppm)"</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quiz Question:</strong> How does the variation in reconstructed CO<sub>2</sub> compare with the variation in global mean temperature discussed in class?
+<!-- Atmospheric CO2 concentration is declining with time, consistent with a global decline in GMST over the last 65 million years. --></p>
+<p>Let us now get the total range of CO2 concentrations:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="va">marine</span><span class="op">$</span><span class="va">xco2</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quiz Question:</strong> What is the range of CO2 concentration during the last 66 million years?
+<!-- 171 to 2625 ppmv --></p>
+<p>Use <strong>420 ppm</strong> as the recent CO<sub>2</sub> benchmark for this exercise and 1,1135 ppm as the approximate 2100 concentration under SSP5-8.5. <code>abline(h = ...)</code> adds a horizontal line to the current plot.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">age_ma</span> <span class="op">&lt;-</span> <span class="va">marine</span><span class="op">$</span><span class="va">age</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span><span class="va">marine_co2</span> <span class="op">&lt;-</span> <span class="va">marine</span><span class="op">$</span><span class="va">xco2</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">age_ma</span>, <span class="va">marine_co2</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Age (millions of years ago)"</span>,</span>
+<span>     ylab <span class="op">=</span> <span class="st">"Atmospheric CO2 (ppm)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">420</span>, col <span class="op">=</span> <span class="st">"blue"</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">1135</span>, col <span class="op">=</span> <span class="st">"red"</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<p>Let’s have a closer look at the last 20 million years by changing the x-axis.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">age_ma</span> <span class="op">&lt;-</span> <span class="va">marine</span><span class="op">$</span><span class="va">age</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span><span class="va">marine_co2</span> <span class="op">&lt;-</span> <span class="va">marine</span><span class="op">$</span><span class="va">xco2</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">age_ma</span>, <span class="va">marine_co2</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">20</span><span class="op">)</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Age (millions of years ago)"</span>,</span>
+<span>     ylab <span class="op">=</span> <span class="st">"Atmospheric CO2 (ppm)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">420</span>, col <span class="op">=</span> <span class="st">"blue"</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">1135</span>, col <span class="op">=</span> <span class="st">"red"</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quiz Question:</strong> Approximately how far back in time must we go to find atmospheric CO2 concentrations comparable to those of today?
+<!-- 3 million years --></p>
+<p><strong>Quiz Question:</strong> Approximately how far back in time must we go to find atmospheric CO2 concentrations comparable to those of SSP5-8.5 projected for 2100?
+<!-- 16 million years --></p>
+<p>Read the abstract of Rae et al. and quote the statement about how far back the authors find CO<sub>2</sub> concentrations comparable to those at the time of their study.</p>
+<p><strong>Quiz Question:</strong> Is your figure consistent with the value quoted in the abstract?
+<!-- Yes --></p>
+</div>
+</div>
+<div id="vostok-ice-core" class="section level2" number="1.5">
+<h2>
+<span class="header-section-number">1.5</span> Vostok Ice core<a class="anchor" aria-label="anchor" href="#vostok-ice-core"><i class="fas fa-link"></i></a>
+</h2>
+<p>You are preparing a conference presentation on past Antarctic climate using the Vostok ice core. The prepared data are from the <a href="https://data.ess-dive.lbl.gov/view/doi%3A10.3334%2FCDIAC%2FCLI.006">Vostok ice core archive</a> and are described by <a href="https://www.nature.com/articles/20859">Petit et al. (1999)</a>.</p>
+<p>The Vostok file is a whitespace-separated text table. Use <code><a href="https://rdrr.io/r/utils/read.table.html">read.table()</a></code> with <code>header = TRUE</code> to read its first row as column names. Look for <code>Depth</code>, <code>Age</code>, <code>Temperature</code>, and <code>Deuterium</code>.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">vostok_file</span> <span class="op">&lt;-</span> <span class="st">"/global/teaching-project/sg51121000/shared_files/data/vostok.1999.temp.dat"</span></span>
+<span><span class="va">vostok</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="va">vostok_file</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quiz Question:</strong> What is the value of Deuterium at Age 0?
+<!-- -438 --></p>
+<p>Adapt your scatterplot from Exercise (1). Put <code>vostok$Depth</code> on the x-axis and <code>vostok$Age / 1000</code> on the y-axis. Remove the previous axis limits, label both axes with units, and add <code>type = "l"</code> (lowercase L) to connect the data in row order.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">depth</span> <span class="op">&lt;-</span> <span class="va">vostok</span><span class="op">$</span><span class="va">Depth</span></span>
+<span><span class="va">age</span> <span class="op">&lt;-</span> <span class="va">vostok</span><span class="op">$</span><span class="va">Age</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">depth</span>, y <span class="op">=</span> <span class="va">age</span>, type <span class="op">=</span> <span class="st">"l"</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Depth (m)"</span>,</span>
+<span>     ylab <span class="op">=</span> <span class="st">"Age (thousands of years ago)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/grid.html">grid</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quiz Question:</strong> Estimate the depth of ice that is about 400,000 years old.
+<!-- 4000 m --></p>
+<div id="compare-deuterium-and-temperature" class="section level3" number="1.5.1">
+<h3>
+<span class="header-section-number">1.5.1</span> Compare Deuterium and temperature<a class="anchor" aria-label="anchor" href="#compare-deuterium-and-temperature"><i class="fas fa-link"></i></a>
+</h3>
+<p>Make a scatterplot of deuterium (<span class="math inline">\(\delta D_{ice}\)</span>, in ‰) against the temperature anomaly (°C). Reuse your depth–age plot as a starting point. Put temperature on the x-axis, update the labels, and remove <code>type = "l"</code> to display points.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">GMST</span> <span class="op">&lt;-</span> <span class="va">vostok</span><span class="op">$</span><span class="va">Temperature</span></span>
+<span><span class="va">Deuterium</span> <span class="op">&lt;-</span> <span class="va">vostok</span><span class="op">$</span><span class="va">Deuterium</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">GMST</span>, y <span class="op">=</span> <span class="va">Deuterium</span>, </span>
+<span>     xlab <span class="op">=</span> <span class="st">"Temperature Anomlies (C)"</span>,</span>
+<span>     ylab <span class="op">=</span> <span class="st">"Delta D (per thousand)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/grid.html">grid</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<!-- Continue here -->
+<p><strong>Quiz Question:</strong> Is the correlation positive or negative?
+<!-- positive  --></p>
+<p>The isotope measurement is expressed relative to Standard Mean Ocean Water (SMOW).</p>
+<p><span class="math display">\[
+\delta D_{ice} = \left(\frac{(D/H)_{sample}}{(D/H)_{SMOW}} - 1\right) \times 1000
+\]</span></p>
+<p>Here, <span class="math inline">\(D\)</span> is deuterium and <span class="math inline">\(H\)</span> is protium.</p>
+<p><strong>Quiz Question:</strong> What is deuterium?</p>
+<p><strong>Quiz Question:</strong> What does a negative <span class="math inline">\(\delta D_{ice}\)</span> value mean?</p>
+<p><strong>Quiz Question:</strong> What mechanism is behind the correlation between <span class="math inline">\(\delta D_{ice}\)</span> and temperature anomalies?</p>
+</div>
+<div id="compare-temperature-and-co2-over-time" class="section level3" number="1.5.2">
+<h3>
+<span class="header-section-number">1.5.2</span> Compare temperature and CO<sub>2</sub> over time<a class="anchor" aria-label="anchor" href="#compare-temperature-and-co2-over-time"><i class="fas fa-link"></i></a>
+</h3>
+<p>The code below uses two panels with a common time axis and separate vertical scales. Copy it into one chunk. The CO<sub>2</sub> file <code>data/co2nat.txt</code> is a course file. Place it in a folder named <code>data</code> beside your R Markdown file or edit <code>co2_file</code> to point to your copy.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">co2_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">"/global/teaching-project/sg51121000/shared_files/data/co2nat.txt"</span><span class="op">)</span></span>
+<span><span class="va">ice_co2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="va">co2_file</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">temp_age_ka</span> <span class="op">&lt;-</span> <span class="va">vostok</span><span class="op">$</span><span class="va">Age</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span><span class="va">co2_age_ka</span> <span class="op">&lt;-</span> <span class="va">ice_co2</span><span class="op">$</span><span class="va">Age</span> <span class="op">/</span> <span class="fl">1000</span></span>
+<span><span class="va">age_limits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">400</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">temp_age_ka</span>, <span class="va">vostok</span><span class="op">$</span><span class="va">Temperature</span>, type <span class="op">=</span> <span class="st">"l"</span>,</span>
+<span>     xlim <span class="op">=</span> <span class="va">age_limits</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Age (thousands of years ago)"</span>,</span>
+<span>     ylab <span class="op">=</span> <span class="st">"Temperature anomaly (degrees C)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">co2_age_ka</span>, <span class="va">ice_co2</span><span class="op">$</span><span class="va">CO2</span>, type <span class="op">=</span> <span class="st">"l"</span>, col <span class="op">=</span> <span class="st">"red"</span>,</span>
+<span>     xlim <span class="op">=</span> <span class="va">age_limits</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Age (thousands of years ago)"</span>,</span>
+<span>     ylab <span class="op">=</span> <span class="st">"Atmospheric CO2 (ppm)"</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Quiz Question:</strong> How many interglacials can you identify?</p>
+<p><strong>Quiz Question:</strong> What occurs more quickly: warming or cooling?</p>
+</div>
+</div>
+<div id="atmospheric-measurements" class="section level2" number="1.6">
+<h2>
+<span class="header-section-number">1.6</span> Atmospheric Measurements<a class="anchor" aria-label="anchor" href="#atmospheric-measurements"><i class="fas fa-link"></i></a>
+</h2>
+<p>Compare ice-core CO<sub>2</sub> over the last 400,000 years with recent measurements from the Mauna Loa Observatory. The prepared table contains both records.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">combined_file</span> <span class="op">&lt;-</span> <span class="st">"/global/teaching-project/sg51121000/shared_files/data/pastAndPresentCO2.txt"</span></span>
+<span><span class="va">combined</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="va">combined_file</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>Adapt the scatterplot from Exercise (1). Use <code>combined$Age / 1000</code> and <code>combined$CO2</code>, label the axes with units, and put the oldest ages on the left. Add a horizontal line at 420 ppm. Inspect the most recent rows using <code>tail(combined)</code> and zoom in on two distinct ages from the recent observations using <code>xlim</code>.</p>
+<p>Use the two recent rows to estimate the average CO<sub>2</sub> rise in ppm per year. In the template below, replace <code>NA_real_</code> with the corresponding ages and concentrations. Use ages from the original <code>Age</code> column in <strong>years</strong>. An older sample has a larger age, so subtract the younger age from the older age to get positive elapsed time.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">older_age</span> <span class="op">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span><span class="va">younger_age</span> <span class="op">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span><span class="va">older_co2</span> <span class="op">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span><span class="va">younger_co2</span> <span class="op">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span></span>
+<span><span class="va">elapsed_years</span> <span class="op">&lt;-</span> <span class="va">older_age</span> <span class="op">-</span> <span class="va">younger_age</span></span>
+<span><span class="va">co2_change</span> <span class="op">&lt;-</span> <span class="va">younger_co2</span> <span class="op">-</span> <span class="va">older_co2</span></span>
+<span><span class="va">co2_change</span> <span class="op">/</span> <span class="va">elapsed_years</span></span></code></pre></div>
+<ol style="list-style-type: decimal">
+<li>How do the recent CO<sub>2</sub> concentrations compare with the range in the ice-core record?</li>
+<li>Report your chosen ages, concentrations, and estimated rate. What limits a comparison of short-term modern rates with rates estimated from the ice core?</li>
+</ol>
+</div>
+<div id="exercise-4-for-graduate-students-100-points" class="section level2" number="1.7">
+<h2>
+<span class="header-section-number">1.7</span> Exercise (4) for graduate students (100 Points)<a class="anchor" aria-label="anchor" href="#exercise-4-for-graduate-students-100-points"><i class="fas fa-link"></i></a>
+</h2>
+<p>Evaluate the strengths and limitations of paleoclimate records for assessing the possible impacts of human-caused greenhouse gas emissions. Draw on at least two records from this tutorial and explain how their time resolution, uncertainties, or climate context affect the conclusions you can draw.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="index.html">ENSC 480/880 (W 2027)</a></div>
+<div class="next"><a href="energy-balance.html"><span class="header-section-number">2</span> Energy Balance</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#empirical-evidence"><span class="header-section-number">1</span> Empirical Evidence</a></li>
+<li><a class="nav-link" href="#queens-university-high-performance-computer"><span class="header-section-number">1.1</span> Queen’s University High Performance Computer</a></li>
+<li><a class="nav-link" href="#rstudio"><span class="header-section-number">1.2</span> RStudio</a></li>
+<li><a class="nav-link" href="#r-basics"><span class="header-section-number">1.3</span> R Basics</a></li>
+<li>
+<a class="nav-link" href="#marine-sediments"><span class="header-section-number">1.4</span> Marine Sediments</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#import-and-inspect-the-csv"><span class="header-section-number">1.4.1</span> Import and inspect the CSV</a></li>
+<li><a class="nav-link" href="#make-a-scatterplot"><span class="header-section-number">1.4.2</span> Make a scatterplot</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#vostok-ice-core"><span class="header-section-number">1.5</span> Vostok Ice core</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#compare-deuterium-and-temperature"><span class="header-section-number">1.5.1</span> Compare Deuterium and temperature</a></li>
+<li><a class="nav-link" href="#compare-temperature-and-co2-over-time"><span class="header-section-number">1.5.2</span> Compare temperature and CO2 over time</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#atmospheric-measurements"><span class="header-section-number">1.6</span> Atmospheric Measurements</a></li>
+<li><a class="nav-link" href="#exercise-4-for-graduate-students-100-points"><span class="header-section-number">1.7</span> Exercise (4) for graduate students (100 Points)</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Climate Change Science and Policy</strong>" was written by Christian Seiler. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>
